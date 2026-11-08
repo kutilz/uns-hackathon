@@ -1,0 +1,16 @@
+# Word/Office lock & temp files
+~$*
+*.tmp
+.~lock.*#
+
+# Guidebook resmi: 40 MB, publik, tidak berubah. Ringkasan aturannya ada di CLAUDE.md.
+Guidebook Lomba Hackathon UNS 2026.pdf
+
+# Hasil export / render sementara
+/out/
+*.pdf.bak
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,4 @@
+# Diff isi teks .docx lewat pandoc (driver di-set di .git/config: diff.pandoc.textconv)
+*.docx diff=pandoc
+*.docx binary
+*.pdf binary
