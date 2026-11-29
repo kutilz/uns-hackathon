@@ -1,0 +1,4 @@
+timestamp,sel,ph,suhu_c,tekanan_hpa,pemanas_on,pengaduk_on,catatan
+2026-11-21T08:00:00+07:00,A,7.21,35.1,936.2,1,0,
+2026-11-21T08:05:00+07:00,A,7.20,35.2,936.4,1,0,
+2026-11-21T08:10:00+07:00,A,7.20,35.2,936.5,0,1,pengadukan terjadwal

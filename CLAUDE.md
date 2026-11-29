@@ -15,8 +15,16 @@ Jangan push ke remote publik.
 
 | Berkas                                   | Isi                                                                  |
 | ---------------------------------------- | -------------------------------------------------------------------- |
-| `Proposal_DIGESTRA_Final_clean.docx`     | Proposal (sampul, lembar identitas, substansi, pakta integritas)     |
-| `Dokumen_Teknis_DIGESTRA_Final_clean.docx` | Lampiran "Desain dan Status Pengembangan" (P&ID, PCB, simulasi, AI) |
+Hanya versi terbaru tiap dokumen yang disimpan (dirapikan 30 Nov 2026; versi lama ada di
+riwayat git commit 44f9b47 atau sudah dibuang).
+
+| Berkas / folder                          | Isi                                                                  |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| `pendaftaran_2026-11-09/`                | Berkas pendaftaran final (9 Nov): `Proposal DIGESTRA.docx`, `Dokumen Teknis DIGESTRA.docx` (jaringan modul Tote/Drum/Mini + AI pembagi umpan), PDF-nya di `pdf/`. `build/`: `gambar1_arsitektur.py` (Gambar 1; `--teknis` untuk versi dokumen teknis), `gambar_peta_ai.py`, `export_pdf.ps1` (docx → PDF lewat Word) |
+| `pendanaan_TOP30/`                       | Proposal pendanaan fakultas TOP 30 (versi revisi)                     |
+| `capstone_2026-11-28/`                   | Capstone luring Surakarta 28 Nov: `DIGESTRA_Lembar_Kerja_update.docx` (Lembar 1–5, versi terbaru), `pengumpulan/` (PDF per lembar `DIGESTRA_02.pdf` + contoh folder `Logbook Digestra`), `materi/` (PPT/PDF pemateri), `transkrip_mentoring/` (sesi Pak Ben), `arsip_chat/` (chat claude.ai pendamping) |
+| `pitch/`                                 | `DIGESTRA_PitchDeck_8slide_rev.pptx` (deck terbaru, batas 8 slide); `animasi/` (animasi v2 + skrip Blender + model `biodigester 1 tote.glb`) |
+| `riset/`                                 | Catatan riset sumber dengan label keyakinan [T]/[S]/[X]               |
 | `Guidebook Lomba Hackathon UNS 2026.pdf` | Guidebook resmi. **Tidak di-commit** (40 MB); ringkasan di bawah     |
 
 `git diff` pada .docx menampilkan teks lewat pandoc. Setelah clone, set sekali:
@@ -65,8 +73,32 @@ Problem-Owner Clinic (30 tim) 20 Nov · Practitioner Training 21 Nov · Capstone
 Prototyping 28 Nov · **Hackathon (30 tim) 4–6 Des 2026** · Inkubasi Jan–Mei 2027.
 (Tanggal di guidebook belum menyesuaikan perpanjangan pendaftaran.)
 
+**Status: DIGESTRA lolos TOP 60 semifinalis** (pengumuman di portal, keikutsertaan sudah
+dikonfirmasi). Essential Training via Zoom: **Sabtu 14 Nov 2026, 08.30–15.10 WIB**
+(pembekalan) dan **Minggu 15 Nov 2026, 08.30–12.00 WIB (pitching)**. Tautan Zoom dikirim
+ke email ketua tim dan grup WhatsApp TOP 60.
+
+**Update 19 Nov 2026: DIGESTRA lolos TOP 30 finalis.** Konfirmasi Bersedia/Tidak Bersedia di
+portal paling lambat **Sabtu 21 Nov 2026, 12.00 WIB**. Jadwal baru (menggantikan guidebook):
+Problem Owner Clinic + Practitioner Training + Capstone Project **28–30 Nov 2026** dan
+Hackathon **11–13 Des 2026**, semua luring di Surakarta (2 kali berangkat); Inkubasi daring
+Jan–Mei 2027. **Koreksi user 24 Nov 2026: jadwal yang berlaku 27–28 Nov (perjalanan 26–29 Nov)
+dan Hackathon 4–6 Des (perjalanan 3–7 Des)**, sesuai proposal pendanaan fakultas
+(`Proposal TOP30 UNS Innovation Hackathon 2026.docx`). **Update user 29 Nov 2026 (berlaku, menggantikan
+semua tanggal di atas): batas akhir prototyping 10 Des 2026, Hackathon day 11–13 Des 2026.** Capstone luring
+28 Nov sudah lewat (`capstone_2026-11-28/`). Pakta Integritas TOP 30 (template di Downloads, bermeterai, ditandatangani ketua
++ anggota): transport dan akomodasi **ditanggung peserta/instansi asal**; dana Rp4,5 jt
+**dilarang** untuk transport/akomodasi/honor, wajib SPJ; absen tanpa alasan sah (sakit/musibah,
+bukti ≤1×24 jam sebelumnya) dapat dianggap mundur; pelanggaran pakta → diskualifikasi,
+kembalikan dana, daftar hitam Kemdiktisaintek dan LPDP. Pakta TOP 30 tidak memuat klausul
+"belum pernah menang pendanaan sejenis".
+
 Hadiah per sub-tema: Juara 1 Rp40 jt, Juara 2 Rp30 jt, Juara 3 Rp12 jt; 30 tim dapat
 dana pengembangan prototipe Rp4,5 jt.
+
+Manfaat per tingkat (guidebook hlm. 10): TOP 60 dapat bootcamp, LMS, dan sertifikat. TOP 30
+dapat tambahan dana pengembangan prototipe, Final Pitch, dan business matching. **Inkubasi
+1-on-1 (Jan–Mei 2027) hanya untuk TOP 3.** Guidebook tidak menyebut tanggal pengumuman juara.
 
 ## Tim (sesuai proposal)
 
@@ -97,6 +129,10 @@ Dua hal yang harus dijaga konsisten:
   hackathon jangan dipakai untuk line item yang sama tanpa pemisahan yang jelas.
 
 ## Konvensi
+
+- Proposal dan dokumen teknis diedit langsung di Word (skrip build v2 sudah dihapus). Penomoran
+  gambar/tabel manual; setelah edit, cek ulang nomor rujukan dan batas halaman proposal (butir 6
+  pas di halaman 4–5, Tabel 1 tidak terpotong).
 
 - Teks dokumen: Bahasa Indonesia baku, angka desimal pakai koma (0,97 m³/hari).
 - Semua angka produksi biogas adalah **hasil simulasi** sampai digester mini 30 L

@@ -1,0 +1,8 @@
+Nama foto: TANGGAL_SEL_ISI.jpg, contoh:
+  2026-11-21_ABC_rangkaian-awal.jpg
+  2026-11-21_A_inokulasi.jpg
+  2026-11-23_C_botol-gas-08.00.jpg
+  2026-11-25_C_whatsapp-peringatan.png   (tangkapan layar)
+  2026-11-20_kalibrasi-pH-buffer.jpg
+Minimal: 1 foto rangkaian, 1 foto per sel saat mulai, foto botol gas tiap hari (opsional),
+tangkapan layar tiap peringatan WhatsApp. Jangan ada wajah/identitas warga atau petugas SPPG.
