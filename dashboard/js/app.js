@@ -391,11 +391,18 @@
     $('#todaySum').innerHTML = a.length
       ? `<span>Hari ini <b>${fmt(tot, 2)} kg</b></span><span>ke tangki <b>${fmt(tangki, 2)} kg</b></span>`
       : '';
+    const tb = S.D.timbang || [];
+    if (tb.length) {
+      const day = isoDay(tb[tb.length - 1].t), rs = tb.filter((r) => isoDay(r.t) === day);
+      const kg = rs.filter((r) => r.cat !== 'nonpangan').reduce((s, r) => s + r.kg, 0);
+      $('#todaySum').innerHTML += `<span>Stasiun timbang <b>${fmt(kg, 2)} kg</b> · ${rs.length}× · ${fDay.format(rs[rs.length - 1].t)}</span>`;
+    }
   }
 
   // ------------------------------------------------------------------ 5. laporan
   function reportRows() {
-    const rows = (S.D.umpan || []).map((u) => ({ ...u }));
+    const rt = S.D.rekap_timbang || [];
+    const rows = (rt.length ? rt : (S.D.umpan || [])).map((u) => ({ ...u }));
     const a = loadToday();
     if (a.length) {
       const r = { tgl: isoDay(Date.now()), demo: true };

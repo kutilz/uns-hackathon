@@ -482,18 +482,30 @@
       setTimeout(() => { busy = false; $$('#tray .cell').forEach((r) => r.classList.remove('dim')); $('#npBtn').classList.remove('active'); }, 700);
     })(t0);
   }
+  // penimbangan asli dari stasiun timbang (hari terakhir yang ada datanya)
+  function stationChip() {
+    const tb = S.D.timbang || [];
+    if (!tb.length) return '';
+    const day = isoDay(tb[tb.length - 1].t);
+    const rs = tb.filter((r) => isoDay(r.t) === day);
+    const kg = rs.filter((r) => r.cat !== 'nonpangan').reduce((s, r) => s + r.kg, 0);
+    const when = day === isoDay(Date.now()) ? fTime.format(rs[rs.length - 1].t) : fDay.format(rs[rs.length - 1].t);
+    return `<span class="chip">Stasiun timbang <b>${fmt(kg, 2)} kg</b> · ${rs.length}× · ${when}${rs.some((r) => !r.kal) ? ' · belum kalibrasi' : ''}</span>`;
+  }
   function renderToday() {
     const a = loadToday();
     const tot = a.reduce((s, r) => s + r.kg, 0);
     const tangki = a.filter((r) => CATS.find((c) => c.key === r.cat).route === 'Tangki biogas').reduce((s, r) => s + r.kg, 0);
-    $('#todaySum').innerHTML = a.length
+    $('#todaySum').innerHTML = (a.length
       ? `<span class="chip">Hari ini <b>${fmt(tot, 2)} kg</b></span><span class="chip">ke tangki <b>${fmt(tangki, 2)} kg</b></span>`
-      : '';
+      : '') + stationChip();
   }
 
   // ------------------------------------------------------------------ 5. laporan
   function reportRows() {
-    const rows = (S.D.umpan || []).map((u) => ({ ...u }));
+    // sumber utama: rekap stasiun timbang (logger); kalau belum ada, sheet 3_Umpan logbook
+    const rt = S.D.rekap_timbang || [];
+    const rows = (rt.length ? rt : (S.D.umpan || [])).map((u) => ({ ...u }));
     const a = loadToday();
     if (a.length) {
       const r = { tgl: isoDay(Date.now()), demo: true };

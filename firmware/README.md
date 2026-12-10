@@ -157,9 +157,15 @@ Keluaran logger: `log_esp32/SelA_YYYY-MM-DD.csv` (header sama dengan logbook), `
 
 **Ke dasbor (`dashboard/`):** folder `log_esp32/` keluaran logger langsung bisa dibaca builder dasbor:
 `python dashboard/tools/build_dataset.py --label uji --log data_digestra/log_esp32 --watch 60`.
-Pakai `--label uji` hanya untuk data dari sel yang benar-benar berjalan. Dasbor belum membaca
-`timbang/Timbang_*.csv` (tombol timbang di dasbor masih simulasi), dan detektor CUSUM yang menulis
-`PERINGATAN DINI` serta pengirim WhatsApp belum ada.
+Pakai `--label uji` hanya untuk data dari sel yang benar-benar berjalan. `timbang/Timbang_*.csv` ikut
+terbaca otomatis (rekap Laporan + chip di layar Timbang). Detektor CUSUM ada di `ai/` (opsi
+`--kejadian-ai`); pengirim WhatsApp sungguhan belum ada.
+
+**Uji jalur data tanpa papan:** `python firmware/logger/uji_ujung_ke_ujung.py` mengubah log contoh +
+timbang sintetis menjadi baris `@topik json` persis seperti firmware, melewatkannya ke logger, lalu
+ke `ai/` (evaluasi, laporan) dan `build_dataset.py`, dan membandingkan hasilnya dengan jalur langsung.
+Ikut diuji: kiriman ulang terbuang, baris tanpa jam (`age_s`), pH `null`, timbangan belum dikalibrasi.
+Keluaran di `out/uji_e2e/` (di-ignore). Lulus berarti kabel datanya nyambung, bukan bukti alat bekerja.
 
 ## 8. Batas peran firmware (jangan diubah tanpa diskusi)
 

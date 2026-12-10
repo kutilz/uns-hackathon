@@ -41,6 +41,11 @@ menghentikan putaran; lanjut lagi setelah 45 dtk. Timbangan selama booth tidak d
   (timestamp ISO dengan `+07:00`).
 - `Logbook_SelABC.xlsx` sheet `2_Harian` (gas harian, kolom J = gas normal) dan `3_Umpan`
   (berat per kategori). Opsional; butuh `openpyxl`.
+- `timbang/Timbang_YYYY-MM-DD.csv` keluaran logger (bawaan: folder `timbang/` di sebelah `--log`,
+  atau `--timbang DIR`). Kalau ada, rekap hariannya menggantikan `3_Umpan` sebagai sumber layar
+  **Laporan**, dan layar **Timbang** menampilkan chip "Stasiun timbang" (total pangan hari terakhir,
+  jumlah penimbangan, tanda belum kalibrasi). Tombol ompreng di layar tetap simulasi.
+- Kolom `pemanas_on` yang kosong (logger tidak mengukur pemanas) ditulis `null`, bukan 0.
 
 Kejadian dibaca dari kolom `catatan`:
 
@@ -78,8 +83,8 @@ chromium-browser --kiosk --allow-file-access-from-files file:///home/pi/dashboar
 ```
 
 ESP32 cukup menambahkan baris ke CSV harian (lewat penerima di Pi); skrip menulis ulang
-`dataset.js` tiap 60 dtk dan dasbor memuatnya ulang. Belum ada: penerima data dari stasiun
-timbang (tombol di layar masih simulasi) dan pengirim WhatsApp sungguhan.
+`dataset.js` tiap 60 dtk dan dasbor memuatnya ulang. Rekaman stasiun timbang ikut terbaca kalau
+logger menulis `timbang/` di sebelah `log_esp32/`. Belum ada: pengirim WhatsApp sungguhan.
 
 ## Angka rujukan
 
