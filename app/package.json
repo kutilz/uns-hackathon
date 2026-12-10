@@ -8,7 +8,7 @@
     "data": "node tools/sync-data.js",
     "desktop": "npm run data && electron .",
     "build:win": "npm run data && node tools/pack-win.js",
-    "build:android": "npm run data && cap sync android && cd android && gradlew.bat assembleDebug"
+    "build:android": "npm run data && cap sync android && cd android && .\\gradlew.bat assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
