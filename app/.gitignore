@@ -1,0 +1,5 @@
+node_modules/
+dist/
+www/data/
+www/fonts/
+tools/logo-1024.png

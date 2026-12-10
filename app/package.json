@@ -1,0 +1,24 @@
+{
+  "name": "digestra-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi DIGESTRA (Android + Windows). UI di www/, satu kode untuk semua platform.",
+  "main": "electron/main.js",
+  "scripts": {
+    "data": "node tools/sync-data.js",
+    "desktop": "npm run data && electron .",
+    "build:win": "npm run data && node tools/pack-win.js",
+    "build:android": "npm run data && cap sync android && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@electron/packager": "^19.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "electron": "^39.0.0"
+  }
+}

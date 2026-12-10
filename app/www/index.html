@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F18">
+<title>DIGESTRA</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="fonts/font.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- navigasi samping (desktop) / bawah (HP) -->
+  <nav class="rail" id="rail" aria-label="Layar">
+    <div class="rail-brand">
+      <img src="img/logo.svg" alt="" class="logo">
+    </div>
+    <div class="rail-items" id="railItems"></div>
+    <button class="rail-btn rail-more" id="btnMore" aria-label="Lainnya">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      <span>Lainnya</span>
+    </button>
+    <button class="rail-btn rail-set" id="btnSet" aria-label="Setelan">
+      <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.8 1.7 1l.4 2.5h4l.4-2.5c.6-.2 1.2-.6 1.7-1l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Setelan</span>
+    </button>
+  </nav>
+
+  <div class="main">
+    <header class="top">
+      <div class="top-l">
+        <img src="img/logo.svg" alt="" class="logo top-logo">
+        <div>
+          <div class="eyebrow" id="eyebrow">DIGESTRA</div>
+          <h1 class="title" id="title">–</h1>
+        </div>
+      </div>
+      <div class="top-r">
+        <span class="badge" id="dataBadge"></span>
+        <span class="src" id="srcDot" title="Sumber data"><i></i><b id="srcLbl">bawaan</b></span>
+        <button class="icon-btn" id="btnTheme" aria-label="Ganti tema">
+          <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btnBooth" aria-label="Mode booth">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+
+      <!-- 1. TANGKI -->
+      <section class="screen" data-id="tangki" data-label="Tangki" data-title="Tiga tangki uji" data-time data-icon="tank">
+        <div class="tanks" id="tanks"></div>
+      </section>
+
+      <!-- 2. PERINGATAN -->
+      <section class="screen" data-id="peringatan" data-label="Peringatan" data-title="Peringatan sebelum asam" data-time data-icon="bell">
+        <div class="warn-grid">
+          <div class="card kpi-card" id="leadKpi">
+            <div class="kpi-num"><span id="leadNum">–</span></div>
+            <div class="kpi-unit" id="leadUnit">jam lebih awal</div>
+            <div class="kpi-legend">
+              <span><i class="dia"></i>DIGESTRA</span>
+              <span><i class="dot"></i>alarm biasa</span>
+            </div>
+          </div>
+          <div class="card chart-card"><div class="chart" id="phChart"></div></div>
+        </div>
+      </section>
+
+      <!-- 3. PESAN -->
+      <section class="screen" data-id="pesan" data-label="Pesan" data-title="Pengelola langsung dapat pesan" data-time data-icon="chat">
+        <div class="phone">
+          <div class="wa-head">
+            <div class="wa-avatar"><img src="img/logo-w.svg" alt=""></div>
+            <div class="wa-who"><div class="wa-name">DIGESTRA</div><div class="wa-status" id="waStatus">online</div></div>
+            <span class="wa-tag">pratinjau</span>
+          </div>
+          <div class="wa-body" id="waBody"></div>
+        </div>
+      </section>
+
+      <!-- 4. TIMBANG -->
+      <section class="screen" data-id="timbang" data-label="Timbang" data-title="Tuang, tekan, tercatat" data-icon="scale">
+        <div class="weigh">
+          <div class="scale">
+            <div class="scale-cat" id="scaleCat">pilih sekat</div>
+            <div class="scale-num"><span id="scaleNum">0,00</span><small>kg</small></div>
+            <div class="scale-route" id="scaleRoute">&nbsp;</div>
+          </div>
+          <div class="tray-wrap">
+            <svg class="tray" id="tray" viewBox="0 0 420 260" aria-label="Pilih kategori"></svg>
+            <button class="np-btn" id="npBtn"><span>×</span> Non-pangan</button>
+          </div>
+          <div class="today" id="todaySum"></div>
+          <span class="sim-tag">simulasi · berat acak</span>
+        </div>
+      </section>
+
+      <!-- 5. LAPORAN -->
+      <section class="screen" data-id="laporan" data-label="Laporan" data-title="Laporan Perban, otomatis" data-icon="report">
+        <div class="card report">
+          <div class="report-head">
+            <div class="legend" id="catLegend"></div>
+            <div class="seg">
+              <button id="btnChart" class="on">Grafik</button>
+              <button id="btnTable">Tabel</button>
+              <button id="btnPrint" class="print-btn">Cetak</button>
+            </div>
+          </div>
+          <div class="stack-chart" id="stackChart"></div>
+          <div class="table-wrap" id="tableWrap" hidden><table class="rep-table" id="repTable"></table></div>
+        </div>
+        <div class="print-only print-head">
+          <strong>Rekap Sisa Pangan per Kategori</strong> (mengacu Perban BGN No. 1 Tahun 2026) ·
+          SPPG Cibabat 3, Cimahi Utara · sumber: stasiun timbang DIGESTRA
+        </div>
+      </section>
+
+      <!-- 6. AI vs TANPA AI -->
+      <section class="screen" data-id="ai" data-label="AI vs tanpa AI" data-title="Dengan AI, gas lebih banyak" data-icon="spark">
+        <div class="versus" id="versus"></div>
+      </section>
+
+      <!-- 7. DAMPAK -->
+      <section class="screen" data-id="dampak" data-label="Dampak" data-title="Kalau dipakai luas" data-icon="globe">
+        <div class="impact" id="impact"></div>
+      </section>
+
+      <!-- 8. PENGAMAN -->
+      <section class="screen" data-id="pengaman" data-label="Pengaman" data-title="Aman tanpa listrik, tanpa AI" data-icon="shield">
+        <div class="guards">
+          <div class="card guard">
+            <svg viewBox="0 0 80 80"><rect x="22" y="14" width="36" height="54" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 44h32v18a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z" fill="#5BB8E0"/><path d="M40 4v30" stroke="currentColor" stroke-width="4"/><circle cx="34" cy="52" r="3" fill="#fff"/><circle cx="46" cy="58" r="2.5" fill="#fff"/></svg>
+            <b>Water seal</b><span>tekanan lebih → gas keluar</span>
+          </div>
+          <div class="card guard">
+            <svg viewBox="0 0 80 80"><path d="M6 40h22M52 40h22" stroke="currentColor" stroke-width="6"/><path d="M28 26l24 28V26L28 54z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><rect x="34" y="6" width="12" height="16" rx="2" fill="currentColor"/><path d="M40 22v18" stroke="currentColor" stroke-width="3"/></svg>
+            <b>Katup NC</b><span>listrik mati → tertutup</span>
+          </div>
+          <div class="card guard">
+            <svg viewBox="0 0 80 80"><rect x="32" y="6" width="16" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="40" cy="62" r="12" fill="#E8603C"/><rect x="37" y="28" width="6" height="34" fill="#E8603C"/></svg>
+            <b>Termostat</b><span>panas lebih → pemanas putus</span>
+          </div>
+        </div>
+        <div class="guard-note"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/></svg>Aplikasi hanya membaca. Tidak ada tombol kendali.</div>
+      </section>
+    </main>
+
+    <!-- pemutar waktu -->
+    <div class="player" id="player">
+      <button id="btnPlay" class="play" aria-label="Putar">
+        <svg viewBox="0 0 24 24"><path id="playIcon" d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+      </button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Waktu">
+      <span class="time" id="timeLbl">–</span>
+    </div>
+  </div>
+</div>
+
+<!-- lembar "lainnya" (HP) -->
+<div class="sheet" id="moreSheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card">
+    <div class="sheet-grip"></div>
+    <div class="more-grid" id="moreGrid"></div>
+  </div>
+</div>
+
+<!-- setelan -->
+<div class="sheet" id="setSheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-card set-card">
+    <div class="sheet-grip"></div>
+    <h2>Setelan</h2>
+    <label class="field">
+      <span>Alamat Raspberry Pi</span>
+      <input id="piAddr" type="text" inputmode="url" placeholder="192.168.4.1:8000" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="set-row">
+      <button class="btn" id="btnTest">Uji sambungan</button>
+      <button class="btn primary" id="btnSave">Simpan</button>
+    </div>
+    <div class="set-msg" id="setMsg"></div>
+    <p class="set-hint">Kosongkan untuk memakai data bawaan. Di Pi: <code>python -m http.server 8000 -d dashboard/data</code>. HP dan Pi harus di WiFi atau hotspot yang sama.</p>
+    <div class="set-row">
+      <button class="btn" id="btnBooth2">Mode booth</button>
+      <button class="btn" id="btnTheme2">Ganti tema</button>
+    </div>
+    <div class="set-foot" id="setFoot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/dataset.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

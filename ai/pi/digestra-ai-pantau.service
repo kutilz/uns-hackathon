@@ -1,0 +1,21 @@
+# /etc/systemd/system/digestra-ai-pantau.service
+# Cek status Sel A/B/C tiap 5 menit dari CSV logger; tulis kejadian + pesan ke outbox saat status berubah.
+# AI hanya MEMBACA CSV dan MENULIS berkas. Tidak publish MQTT, jadi tidak ada jalur ke ESP32/aktuator.
+# Aktifkan (sesudah digestra-logger jalan):
+#   sudo cp digestra-ai-pantau.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now digestra-ai-pantau
+#   journalctl -u digestra-ai-pantau -f
+# Ganti path Logbook kalau berbeda. Selama log masih CONTOH, jangan pakai --label uji.
+[Unit]
+Description=DIGESTRA AI pantau (peringatan dini)
+After=digestra-logger.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/digestra/ai
+ExecStart=/usr/bin/python3 -m digestra_ai pantau --label uji --data /home/pi/digestra/data_digestra --logbook /home/pi/digestra/Logbook_SelABC.xlsx --out /home/pi/digestra/data_digestra/ai_out --interval 300
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

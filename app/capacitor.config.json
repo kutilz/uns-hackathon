@@ -1,0 +1,13 @@
+{
+  "appId": "id.digestra.app",
+  "appName": "DIGESTRA",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0B110E"
+  }
+}

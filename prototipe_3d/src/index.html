@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIGESTRA: model 3D prototipe hackathon</title>
+<style>
+  :root { --ink:#1f2a2e; --mute:#66737a; --line:#d9ddd8; --accent:#1b6f5a; --bg:#fbfbf9; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#f3f4f1; }
+  #app { display:grid; grid-template-columns: 320px 1fr; height:100vh; }
+  #side { background:var(--bg); border-right:1px solid var(--line); overflow-y:auto; padding:14px 14px 30px; }
+  h1 { font-size:16px; margin:0 0 2px; }
+  .sub { color:var(--mute); margin:0 0 12px; font-size:12px; }
+  h2 { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:16px 0 6px; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 9px; cursor:pointer; color:var(--ink); }
+  button:hover { border-color:#9aa5a0; }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tog { display:flex; align-items:center; gap:6px; margin:3px 0; cursor:pointer; }
+  details { border:1px solid var(--line); border-radius:8px; margin:6px 0; background:#fff; }
+  summary { padding:7px 10px; cursor:pointer; font-weight:600; }
+  .prow { display:grid; grid-template-columns: 1fr 70px; gap:8px; align-items:center; padding:5px 10px; border-top:1px solid #f0f1ee; }
+  .pl { display:flex; flex-direction:column; }
+  .tag { font-size:10.5px; margin-top:1px; }
+  .tag.est { color:#b5651d; } .tag.lst { color:var(--accent); } .tag.set { color:#5b6670; }
+  input[type=number] { width:70px; font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:5px; text-align:right; }
+  #viewport { position:relative; overflow:hidden; }
+  #viewport canvas { display:block; }
+  .labels { position:absolute; inset:0; pointer-events:none; }
+  #summary { position:absolute; top:12px; right:12px; width:390px; background:rgba(255,255,255,.94); border:1px solid var(--line); border-radius:10px; padding:10px 12px; box-shadow:0 4px 16px rgba(0,0,0,.06); }
+  #summary h3 { margin:0 0 6px; font-size:13px; }
+  #summary table { width:100%; border-collapse:collapse; }
+  #summary td { padding:4px 0; border-top:1px solid #eef0ec; vertical-align:top; }
+  #summary td:first-child { color:var(--mute); width:38%; padding-right:8px; }
+  .note { color:var(--mute); font-size:11px; }
+  .warn { color:#b33a2a; font-weight:600; }
+  #views { position:absolute; left:12px; bottom:12px; display:flex; gap:6px; }
+  #legend { position:absolute; right:12px; bottom:12px; background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:11.5px; color:var(--mute); }
+  .lbl { font-size:11px; padding:1px 5px; border-radius:4px; white-space:nowrap; }
+  .lbl-part { background:rgba(255,255,255,.85); color:#3a464b; border:1px solid #dde1dc; }
+  .lbl-name { background:#1f2a2e; color:#fff; font-weight:600; font-size:12px; }
+  .lbl-dim { background:var(--accent); color:#fff; font-weight:700; font-size:13px; padding:2px 7px; }
+  .lbl-box { background:rgba(255,255,255,.9); color:#3a464b; border:1px dashed #9aa5a0; font-size:10.5px; transform:translate(50%, -50%); }
+  .foot { color:var(--mute); font-size:11px; margin-top:14px; }
+  .nav { font-size:12px; color:var(--mute); display:grid; gap:2px; }
+  .nav b { color:var(--ink); font-weight:600; }
+  #viewport canvas { cursor: grab; } #viewport canvas:active { cursor: grabbing; }
+  @media (max-width: 900px) { #app { grid-template-columns: 1fr; grid-template-rows: 46vh 54vh; } #side { order:2; } #summary { width:300px; font-size:12px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>DIGESTRA: prototipe hackathon</h1>
+    <p class="sub">3 sel uji 30 L + stasiun timbang + meja demo. Satuan cm. Ubah angka di bawah, total ukuran dihitung ulang otomatis.</p>
+
+    <h2>Tata letak</h2>
+    <div class="btns">
+      <button data-layout="depan" class="on">Sel di depan meja</button>
+      <button data-layout="samping">Sel di samping meja</button>
+      <button data-layout="transport">Dikemas (angkut)</button>
+    </div>
+
+    <h2>Tampilan</h2>
+    <label class="tog"><input type="checkbox" data-toggle="xray"> Transparan (lihat isi, pengaduk, pemanas)</label>
+    <label class="tog"><input type="checkbox" data-toggle="insulation"> Isolasi foil bubble</label>
+    <label class="tog"><input type="checkbox" data-toggle="dims"> Garis ukur dan kotak zona</label>
+    <label class="tog"><input type="checkbox" data-toggle="labels"> Label komponen</label>
+    <label class="tog"><input type="checkbox" data-toggle="human"> Orang 170 cm (pembanding)</label>
+    <label class="tog"><input type="checkbox" data-toggle="ortho"> Ortografis (tanpa perspektif, seperti gambar teknik)</label>
+
+    <h2>Navigasi kamera</h2>
+    <div class="nav">
+      <div><b>Klik kiri + seret</b> putar</div>
+      <div><b>Klik kanan / tengah + seret</b> geser (pan)</div>
+      <div><b>Shift + klik kiri</b> geser (pan)</div>
+      <div><b>Scroll</b> zoom ke arah kursor</div>
+      <div><b>Klik dua kali</b> jadikan titik itu pusat putar</div>
+      <div><b>Tombol 1 sampai 6</b> iso, depan, samping, atas, belakang, kiri</div>
+      <div><b>F</b> pas layar · <b>O</b> ortografis</div>
+    </div>
+
+    <h2>Ukuran komponen</h2>
+    <div id="params"></div>
+    <div class="btns" style="margin-top:8px"><button id="reset">Kembalikan angka awal</button></div>
+
+    <p class="foot">Warna label sumber angka: <span class="tag lst">hijau = listing/RAB</span>, <span class="tag est">oranye = estimasi, perlu diukur</span>, <span class="tag set">abu = bebas diatur</span>. Komponen mengikuti RAB Lembar 5. Tangki 1.000 L dan drum 220 L tidak dimodelkan (ditunda).</p>
+  </aside>
+  <main id="viewport">
+    <div id="summary"><h3>Ukuran total</h3><table id="summary-body"></table></div>
+    <div id="views">
+      <button data-view="iso">Iso</button>
+      <button data-view="depan">Depan</button>
+      <button data-view="samping">Kanan</button>
+      <button data-view="kiri">Kiri</button>
+      <button data-view="belakang">Belakang</button>
+      <button data-view="atas">Atas</button>
+      <button data-view="fit">Pas layar</button>
+      <button id="shot">Simpan PNG</button>
+    </div>
+    <div id="legend">Grid: kotak kecil 10 cm, garis tebal 1 m · P = kiri-kanan, L = depan-belakang, T = tinggi</div>
+  </main>
+</div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

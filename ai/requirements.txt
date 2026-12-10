@@ -1,0 +1,7 @@
+# Laptop: pip install -r requirements.txt
+# Raspberry Pi OS: sudo apt install -y python3-numpy python3-scipy python3-pandas python3-openpyxl
+numpy>=1.24
+scipy>=1.10
+pandas>=1.5
+openpyxl>=3.0
+# opsional (model 2027, terkunci sampai data uji cukup): scikit-learn, lightgbm

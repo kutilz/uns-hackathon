@@ -1,0 +1,83 @@
+{
+  "_baca": "Semua parameter AI DIGESTRA ada di sini. Nilai peringatan dibekukan 9 Des 2026 SEBELUM data uji asli ada; jangan disetel ulang supaya cocok dengan hasil Sel C (lihat README bagian 'Aturan main').",
+  "dibekukan": "2026-12-09",
+
+  "reaktor": {
+    "ts": 0.171,
+    "vs_per_ts": 0.944,
+    "b0_m3ch4_per_kgvs": 0.50,
+    "eta": 0.79,
+    "kadar_metana": 0.55,
+    "k_per_hari": 0.20,
+    "k_batas_kalibrasi": [0.005, 1.0],
+    "v_kerja_l": 24,
+    "gas_baris": "sesudah",
+    "hari_kalibrasi": 4,
+    "sel_kalibrasi": "A"
+  },
+
+  "peringatan": {
+    "acuan": "sel_A",
+    "sel_acuan": "A",
+    "sigma_min_nml": 250,
+    "sigma_rel": 0.08,
+    "cusum_k": 0.5,
+    "cusum_h": 2.5,
+    "slope_ambang_per_hari": -0.10,
+    "jendela_slope_jam": 48,
+    "min_cakupan_slope": 0.6,
+    "ph_alarm": 6.5,
+    "ph_alarm_konfirmasi_baris": 2,
+    "data_basi_menit": 30,
+    "gas_basi_jam": 48,
+    "jeda_ulang_jam": 6,
+    "jendela_pemulihan_jam": 120,
+    "risiko_maks_tanpa_peringatan": 0.5
+  },
+
+  "resep": {
+    "olr_maks_kgvs_m3_hari": 1.35,
+    "derate_risiko": 0.5,
+    "risiko_tahan": 1.0,
+    "porsi_maks": {"protein": 0.35},
+    "toleransi_komposisi": 0.10,
+    "pembulatan_g": 5,
+    "kategori": ["karbohidrat", "protein", "sayur", "buah"]
+  },
+
+  "modul": [
+    {"nama": "A", "peran": "kontrol", "mode": "tetap", "umpan_g": 200, "v_kerja_l": 24},
+    {"nama": "B", "peran": "resep AI", "mode": "resep", "v_kerja_l": 24},
+    {"nama": "C", "peran": "beban naik", "mode": "tetap", "umpan_g": 200, "v_kerja_l": 24}
+  ],
+
+  "prediksi": {
+    "min_hari_per_menu": 2
+  },
+
+  "lanjutan": {
+    "gpr_min_hari_uji": 14,
+    "lgbm_min_hari_uji": 30,
+    "logistik_min_episode": 2
+  },
+
+  "sumber": {
+    "reaktor.ts": "Tabel 5 Dokumen Teknis, median (0,159-0,263)",
+    "reaktor.vs_per_ts": "Tabel 5, median (0,863-0,970)",
+    "reaktor.b0_m3ch4_per_kgvs": "Tabel 5, median (0,165-0,683)",
+    "reaktor.eta": "Tabel 5 [19]",
+    "reaktor.kadar_metana": "Tabel 5, median (0,50-0,61)",
+    "reaktor.k_per_hari": "Tabel 6 baris 'k BMP' 0,05-0,65 /hari (nilai tengah geometris ~0,2). Dipakai hanya bila belum ada kalibrasi Sel A",
+    "reaktor.gas_baris": "Logbook 2_Harian: 'Gas terukur = total 24 jam siklus hari tersebut' (gas sesudah umpan di baris itu, diketahui saat pembacaan berikutnya)",
+    "reaktor.hari_kalibrasi": "Hanya untuk perintah 'kalibrasi' (mode acuan=model). Kalibrasi selalu di Sel A, tidak pernah di B/C",
+    "peringatan.acuan": "ditetapkan tim 2026-12-09 SEBELUM dijalankan pada data contoh: gas harapan sel X = gas Sel A hari yang sama x model_X/model_A. Alasan: model orde satu dengan k dibekukan dari 4 hari start-up meleset ~40% di Sel A sendiri, sehingga residu didominasi galat model. Acuan Sel A menghapus efek bersama (aktivitas inokulum, suhu, listrik padam). 'model' = pakai model absolut (untuk Tote/Drum 2027 yang tidak punya sel kontrol)",
+    "peringatan.risiko_maks_tanpa_peringatan": "ditetapkan tim 2026-12-09: status WASPADA (satu sinyal) hanya menurunkan takaran, tidak menahan umpan; tahan hanya bila PERINGATAN (dua sinyal) atau data kurang",
+    "peringatan.jendela_pemulihan_jam": "ditetapkan tim 2026-12-09: episode yang mulai dalam 120 jam setelah alarm pH dihitung bagian dari kejadian asam yang sama (masa pemulihan), bukan alarm palsu",
+    "peringatan.*": "Aturan sheet 7_Model_dan_CUSUM Logbook (sigma = maks(250; 0,08 x model), S = maks(0; S + z - 0,5), PERINGATAN bila S >= 2,5 dan slope pH 48 j <= -0,10/hari). Dibekukan 2026-12-09",
+    "peringatan.ph_alarm": "Ambang asam pH < 6,5 (Lembar 2 dan Tabel 10)",
+    "peringatan.data_basi_menit": "ditetapkan tim 2026-12-09 (log ESP32 tiap 5 menit)",
+    "resep.olr_maks_kgvs_m3_hari": "OLR nominal Dokumen Teknis (1,35 kg VS/m3.hari). 1,35 x 24 L = 32,4 g VS ~ 200 g basah, sama dengan umpan Sel A (Tabel 10), supaya B tidak 'menang' karena makan lebih banyak",
+    "resep.porsi_maks": "ditetapkan tim 2026-12-09 (rancangan, belum divalidasi): batas porsi lauk berminyak/berkuah per modul",
+    "resep.derate_risiko": "ditetapkan tim 2026-12-09: batas OLR dikali (1 - 0,5 x risiko)"
+  }
+}
