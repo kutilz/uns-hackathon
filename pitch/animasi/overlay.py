@@ -14,9 +14,25 @@ os.makedirs(OUT, exist_ok=True)
 NAVY, TEAL, SLATE, AMBER, RED, MINT, WHITE, GREEN = (
     (15, 23, 42), (13, 148, 136), (71, 85, 105), (217, 119, 6), (220, 38, 38), (204, 251, 241), (255, 255, 255), (5, 150, 105))
 WA = (37, 211, 102)
+BLUE = (0x23, 0x58, 0xA4)   # biru DIGESTRA
 FD = "C:/Windows/Fonts/"
 FONTS = {"r": "segoeui.ttf", "s": "seguisb.ttf", "b": "segoeuib.ttf"}
 _fc = {}
+# logo dari brand/make_logo.py (PNG di brand/png/, jalankan node brand/render_png.js dulu).
+# Di PC (folder datar digestra_anim) PNG disalin ke subfolder brand/.
+BRAND = next(p for p in (os.path.join(DIR, "brand"), os.path.join(DIR, "..", "..", "brand", "png"))
+             if os.path.isdir(p))
+LOCKUP, LOCKUP_W = "digestra-lockup-2000.png", "digestra-lockup-white-2000.png"
+MARK, MARK_W = "digestra-mark-small-1024.png", "digestra-mark-small-white-1024.png"
+_lc = {}
+
+def logo_img(name, h):
+    k = (name, h)
+    if k not in _lc:
+        im = Image.open(os.path.join(BRAND, name)).convert("RGBA")
+        hh = int(h * SS)
+        _lc[k] = im.resize((round(im.width * hh / im.height), hh), Image.LANCZOS)
+    return _lc[k]
 
 def font(wt, size):
     k = (wt, size)
@@ -44,6 +60,14 @@ class Ctx:
     def tw(self, s, wt, size): return self.d.textlength(s, font=font(wt, size)) / SS
     def line(self, pts, col, a, w=3):
         self.d.line([(x * SS, y * SS) for x, y in pts], fill=C(col, a), width=int(w * SS), joint="curve")
+    def logo(self, x, y, h, a, anchor="la", name=LOCKUP):
+        """Tempel PNG logo setinggi h px; anchor seperti teks PIL (l/m/r + t/m/b)."""
+        im = logo_img(name, h)
+        if a < 1:
+            im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+        w = im.width / SS
+        ox = {"l": 0, "m": w / 2, "r": w}[anchor[0]]; oy = {"t": 0, "m": h / 2, "b": h}[anchor[1]]
+        self.img.alpha_composite(im, (max(0, int((x - ox) * SS)), max(0, int((y - oy) * SS))))
     def circ(self, x, y, r, col, a):
         self.d.ellipse([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS], fill=C(col, a))
     def shadow_card(self, x0, y0, x1, y1, a, r=16, fill=WHITE, fa=0.95):
@@ -80,8 +104,7 @@ def section(c, f):
 def brand(c, f):
     k = 1 - ramp(f, 1688, 1705)
     if k <= 0: return
-    c.t(W - 56, 64, "DIGESTRA", "b", 24, NAVY, 0.85 * k, "rm")
-    c.circ(W - 56 - c.tw("DIGESTRA", "b", 24) - 16, 65, 6, TEAL, k)
+    c.logo(W - 56, 64, 52, 0.9 * k, "rm")
     c.t(56, H - 34, "Visualisasi rancangan pilot. Angka produksi biogas adalah hasil simulasi; tampilan aplikasi adalah contoh.",
         "r", 17, SLATE, 0.9 * k, "lm")
 
@@ -124,14 +147,14 @@ def title(c, f):
     cw = c.tw(chip, "s", 19) + 36
     c.rr(x, y, x + cw, y + 40, 20, TEAL, k)
     c.t(x + 18, y + 20, chip, "s", 19, WHITE, k, "lm")
-    c.t(x - 6, y + 60, "DIGESTRA", "b", 120, NAVY, k, "lt")
+    c.logo(x - 4, y + 44, 180, k, "lt")
     c.t(x, y + 230, "Digester anaerob cerdas berbasis IoT dan AI", "s", 36, NAVY, k, "lt")
     c.t(x, y + 280, "untuk sisa pangan dapur Makan Bergizi Gratis", "r", 32, SLATE, k, "lt")
 
 def wa_card(c, x, y, w, k, lines, when="06.30", foot=None):
     h = 78 + 36 * len(lines) + (40 if foot else 0)
     c.shadow_card(x, y, x + w, y + h, k, r=16)
-    c.circ(x + 34, y + 36, 18, WA, k); c.t(x + 34, y + 37, "D", "b", 20, WHITE, k, "mm")
+    c.circ(x + 34, y + 36, 18, BLUE, k); c.logo(x + 34, y + 36, 26, k, "mm", MARK_W)
     c.t(x + 64, y + 36, "Asisten DIGESTRA", "b", 22, NAVY, k, "lm")
     c.t(x + w - 22, y + 36, f"WhatsApp \u00b7 {when}", "r", 17, SLATE, k, "rm")
     c.rr(x + 18, y + 64, x + w - 18, y + 64 + 36 * len(lines) + 4, 12, (220, 248, 230), k)
@@ -272,7 +295,7 @@ def end_card(c, f):
     k = ramp(f, 1690, 1712)
     if k <= 0: return
     k1 = ramp(f, 1702, 1716)
-    c.t(W / 2, 330, "DIGESTRA", "b", 110, WHITE, k1, "mm")
+    c.logo(W / 2, 318, 150, k1, "mm", LOCKUP_W)
     c.t(W / 2, 430, "Satu kontroler ESP32, tiga skala reaktor", "s", 32, MINT, k1, "mm")
     tw, gap = 440, 40
     x0 = (W - (3 * tw + 2 * gap)) / 2

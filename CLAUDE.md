@@ -24,7 +24,14 @@ riwayat git commit 44f9b47 atau sudah dibuang).
 | `pendanaan_TOP30/`                       | Proposal pendanaan fakultas TOP 30 (versi revisi)                     |
 | `capstone_2026-11-28/`                   | Capstone luring Surakarta 28 Nov: `DIGESTRA_Lembar_Kerja_update.docx` (Lembar 1–5, versi terbaru), `pengumpulan/` (PDF per lembar `DIGESTRA_02.pdf` + contoh folder `Logbook Digestra`), `materi/` (PPT/PDF pemateri), `transkrip_mentoring/` (sesi Pak Ben), `arsip_chat/` (chat claude.ai pendamping) |
 | `pitch/`                                 | `DIGESTRA_PitchDeck_8slide_rev.pptx` (deck terbaru, batas 8 slide); `animasi/` (animasi v2 + skrip Blender + model `biodigester 1 tote.glb`) |
-| `riset/`                                 | Catatan riset sumber dengan label keyakinan [T]/[S]/[X]               |
+| `prototipe_3d/`                          | Model 3D Three.js prototipe hackathon (3 sel 30 L + stasiun timbang + meja demo) untuk estimasi dimensi total. Buka `digestra_prototipe_3d.html` (offline); sumber di `src/`, build `npm run build` |
+| `firmware/`                              | Firmware ESP32 (PlatformIO, 9 Des): env `sel_a/b/c` (pH PH-4502C, DS18B20, BMP280, motor aduk D4184) dan `timbang` (HX711, 5 tombol kategori, OLED, RTC); semua pin di `include/pins.h` (usulan, belum dicek ke rangkaian). `logger/digestra_logger.py` MQTT/Serial → CSV format logbook; `pi/` Mosquitto + service. Panduan di `firmware/README.md`. Firmware tidak mengendalikan pemanas dan tidak subscribe MQTT (AI tidak menyentuh aktuator) |
+| `dashboard/`                             | Dasbor demo/booth (HTML/JS offline, buka `index.html`): Peringatan Dini (pH A/B/C, selang peringatan vs alarm biasa, pratinjau WA), Timbang & Laporan Perban, Gas & Dampak. Data dari `tools/build_dataset.py` (log ESP32 + Logbook); log sekarang masih **contoh**, ganti `--label uji` setelah ada log asli. Lihat `dashboard/README.md` |
+| `app/`                                   | Aplikasi (9 Des): UI dasbor dirombak di `www/`, dibungkus Capacitor 8 (APK Android, `npm run build:android`) dan Electron (exe Windows portable, `npm run build:win`). Data bawaan atau alamat Pi di Setelan (`http://<pi>:8000/dataset.js`). `dashboard/` lama tetap sebagai cadangan. Lihat `app/README.md` |
+| `brand/`                                 | Logo DIGESTRA sebagai kode (9 Des): `make_logo.py` trace tanda dari `sumber/logo_chatgpt.png` (potrace) + wordmark Montserrat → SVG (mark/lockup/icon, biru `#2358A4` & putih), `render_png.js` → PNG/PDF, `pelat_nama.py` → pelat nama DGS-M30 (spek belum terukur = `[ ___ ]`). App, dasbor, ikon APK/exe, deck slide 1, dan overlay animasi memakai logo ini; app/dasbor sudah berpalet biru. Lihat `brand/README.md` |
+| `ai/`                                    | Lapisan AI (9 Des, Python, jalan di Pi tanpa internet): `python -m digestra_ai evaluasi/pantau/harian/laporan/lanjutan`. Peringatan dini CUSUM gas (acuan Sel A hari yang sama) + slope pH 48 j vs alarm pH < 6,5; resep Sel B (LP HiGHS, batas OLR ≈ 200 g); prediksi sisa H+1 per menu; rekap timbang; pesan WA ke outbox (tidak dikirim). Ambang **dibekukan 9 Des** di `konfig.json`, jangan disetel ke hasil Sel C. Model 2027 (GPR/LightGBM/logistik) terkunci. Pada data contoh: selang 13,4 jam, bukan 31,4 (gas manual 1×/hari). Lihat `ai/README.md` |
+| `kunjungan_sppg_2026-12/`                | Kunjungan SPPG Cibabat 3 jelang final (rencana Selasa/Rabu 8–9 Des): `LOI_dan_Lembar_Kunjungan_SPPG.docx/.pdf` (hlm. 1 surat pernyataan dukungan untuk ditandatangani Kepala SPPG, butir dicentang; hlm. 2 lembar wawancara + timbang + dokumentasi, pegangan tim). Dibuat `buat_kunjungan.py`; kalau sudah diedit di Word, jangan dibuat ulang |
+| `riset/`                                 | Catatan riset sumber dengan label keyakinan [T]/[S]/[X]. `kajian_2026-12-05/`: kajian jelang final (`01_` prediksi rubrik demo day + rundown + bank pertanyaan, `02_` profil problem owner/mentor/juri, peta pesaing Tema 02, skor pesimis, positioning Solo), ringkasan guidebook hackathon saudara, indeks sumber pemenang. PDF Panduan DHK di sana tidak di-commit |
 | `Guidebook Lomba Hackathon UNS 2026.pdf` | Guidebook resmi. **Tidak di-commit** (40 MB); ringkasan di bawah     |
 
 `git diff` pada .docx menampilkan teks lewat pandoc. Setelah clone, set sekali:
@@ -85,13 +92,31 @@ Hackathon **11–13 Des 2026**, semua luring di Surakarta (2 kali berangkat); In
 Jan–Mei 2027. **Koreksi user 24 Nov 2026: jadwal yang berlaku 27–28 Nov (perjalanan 26–29 Nov)
 dan Hackathon 4–6 Des (perjalanan 3–7 Des)**, sesuai proposal pendanaan fakultas
 (`Proposal TOP30 UNS Innovation Hackathon 2026.docx`). **Update user 29 Nov 2026 (berlaku, menggantikan
-semua tanggal di atas): batas akhir prototyping 10 Des 2026, Hackathon day 11–13 Des 2026.** Capstone luring
+semua tanggal di atas): batas akhir prototyping 10 Des 2026, Hackathon day 11–13 Des 2026.** **Update user 9 Des 2026 (berlaku): Hackathon diundur ke 18–19–20 Des 2026; batas prototyping baru belum diketahui.** Capstone luring
 28 Nov sudah lewat (`capstone_2026-11-28/`). Pakta Integritas TOP 30 (template di Downloads, bermeterai, ditandatangani ketua
 + anggota): transport dan akomodasi **ditanggung peserta/instansi asal**; dana Rp4,5 jt
 **dilarang** untuk transport/akomodasi/honor, wajib SPJ; absen tanpa alasan sah (sakit/musibah,
 bukti ≤1×24 jam sebelumnya) dapat dianggap mundur; pelanggaran pakta → diskualifikasi,
 kembalikan dana, daftar hitam Kemdiktisaintek dan LPDP. Pakta TOP 30 tidak memuat klausul
 "belum pernah menang pendanaan sejenis".
+
+### Intel jelang final (kajian 5–6 Des 2026, `riset/kajian_2026-12-05/`)
+Ini **inferensi**, bukan pengumuman panitia UNS. Pakai sebagai pegangan, sebut statusnya kalau dikutip.
+- UNS adalah 1 dari 20 hackathon skema Pendanaan Hackathon Deeptech 2026 (DHK Kemdiktisaintek + LPDP).
+  UMS menulis bobotnya "mengikuti rubrik nasional". **Prediksi rubrik demo day** (skor 1–4, ≥3 juri):
+  Fungsionalitas 25, Kesesuaian masalah–solusi 20, Inovasi 15, Dampak & skalabilitas 15, TKDN & KI 10,
+  Kesiapan hilirisasi 10, Presentasi 5. Pola UMS: NA = 0,2 proposal + 0,8 demo, ambang 2,80.
+- Tema 02 berisi **10 tim** (139 proposal → 30 finalis). Klaster WtE: Syncoal, PITARA, GASIKOM, PlasmaFuels,
+  DIGESTRA. Pemilahan AI: Delta-Waste, SirkuLarp. Upcycling: Lamina Tech, SPAMCAT, Fiscycle. Isi solusi
+  mereka belum diketahui.
+- Deck Disperinaker ("5 Gerbang Validasi"): problem statement wajib data kuantitatif, pitch maks 8 slide,
+  tiap klaim berbukti, TKT jujur, purwarupa cukup membuktikan **1 klaim fungsional**. Dr. Faisal (Tema 03):
+  AI wajib dibandingkan dengan metode non-AI. Rasio yang dipakai Pak Budi: ±0,1 Nm³ biogas/kg sisa makanan.
+- Lubang terbesar menurut kajian: mitra di Cimahi sedangkan problem owner di Solo/Sukoharjo; sisa SPPG se-Solo
+  < 1% timbulan Putri Cempo; angka 25 kg/hari belum ditimbang. Kajian menyarankan The Ask ke DLH (1 SPPG +
+  1 kelurahan sebagai titik uji) dan jalur limbah cair industri etanol Bekonang sebagai roadmap saja (selalu
+  sebut "limbah industri etanol", bukan "ciu").
+- Deck Disperinaker menulis live demo 18–20 Des. **Update user 9 Des 2026: Hackathon memang diundur ke 18–20 Des.**
 
 Hadiah per sub-tema: Juara 1 Rp40 jt, Juara 2 Rp30 jt, Juara 3 Rp12 jt; 30 tim dapat
 dana pengembangan prototipe Rp4,5 jt.

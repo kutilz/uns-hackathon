@@ -15,3 +15,16 @@ Thumbs.db
 desktop.ini
 .DS_Store
 .gstack/
+
+# Panduan induk DHK Hackathon Deeptech 2026: 27 MB, publik. Ringkasan di riset/kajian_2026-12-05/.
+riset/kajian_2026-12-05/Panduan_Hackathon_Deeptech_2026_DHK.pdf
+
+# Firmware ESP32: hasil build PlatformIO, password WiFi, data uji lokal dari logger
+firmware/.pio/
+firmware/.vscode/
+firmware/include/secrets.h
+data_digestra/
+
+# AI: keluaran dari data contoh (dibuat ulang oleh python -m digestra_ai ...)
+ai/keluaran_contoh/
+__pycache__/

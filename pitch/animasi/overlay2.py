@@ -41,12 +41,12 @@ def title(c, f):
     k = vis(f, a, b, 14, 14)
     if k > 0:
         dy = (1 - ss(min(1, (f - a) / 14))) * 16
-        c.t(80, 860 + dy, "DIGESTRA", "b", 96, NAVY, k, "ls")
+        c.logo(78, 874 + dy, 150, k, "lb")
         c.t(84, 910 + dy, "Digester anaerob cerdas untuk sisa pangan SPPG", "s", 30, SLATE, k, "ls")
     a, b = S.TITLE[1]
     k = ramp(f, a, a + 16)
     if k > 0:
-        c.t(80, 150, "DIGESTRA", "b", 88, NAVY, k, "ls")
+        c.logo(78, 160, 130, k, "lb")
         c.t(84, 196, "Satu kontroler, tiga skala reaktor", "s", 30, SLATE, k, "ls")
     c.t(56, H - 34, "Visualisasi rancangan", "r", 16, SLATE, 0.8, "lm")
 

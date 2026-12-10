@@ -5,16 +5,19 @@ from PIL import Image, ImageDraw, ImageFont
 DIR = os.path.dirname(os.path.abspath(__file__))
 W, H, S = 360, 740, 3
 FD = "C:/Windows/Fonts/"
+MARK = next(p for p in (os.path.join(DIR, "brand", "digestra-mark-small-1024.png"),
+                        os.path.join(DIR, "..", "..", "brand", "png", "digestra-mark-small-1024.png")) if os.path.exists(p))
 
 def f(name, size): return ImageFont.truetype(FD + name, size * S)
 
 def screen(alert):
     im = Image.new("RGB", (W * S, H * S), (241, 245, 249))
     d = ImageDraw.Draw(im)
-    head = (220, 38, 38) if alert else (13, 148, 136)
+    head = (220, 38, 38) if alert else (35, 88, 164)   # biru DIGESTRA
     d.rectangle([0, 0, W * S, 120 * S], fill=head)
     d.ellipse([24 * S, 40 * S, 74 * S, 90 * S], fill=(255, 255, 255))
-    d.text((49 * S, 66 * S), "D", font=f("segoeuib.ttf", 26), fill=head, anchor="mm")
+    m = Image.open(MARK).convert("RGBA").resize((40 * S, 40 * S), Image.LANCZOS)   # logo brand/make_logo.py
+    im.paste(m, (29 * S, 45 * S), m)
     d.text((92 * S, 65 * S), "DIGESTRA", font=f("segoeuib.ttf", 30), fill=(255, 255, 255), anchor="lm")
     # kartu grafik
     d.rounded_rectangle([20 * S, 150 * S, 340 * S, 420 * S], 24 * S, fill=(255, 255, 255))
