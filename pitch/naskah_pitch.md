@@ -109,7 +109,7 @@ Pi. LoRa adalah rancangan untuk drum warga 2027.
 Kalau juri menunjuk tulisan LightGBM/GPR/Gemma di slide, jawab jujur: *"Di prototipe hari ini
 prediksinya rata-rata per menu, model reaktornya orde satu, resepnya linear programming, deteksinya
 CUSUM, dan pesannya templat. LightGBM dan GPR kami kunci sampai data uji cukup, supaya tidak
-overfitting pada data sembilan hari."* Ini sesuai `ai/README.md` dan sekaligus menjawab "AI
+overfitting pada data [ ___ ] hari."* Ini sesuai `ai/README.md` dan sekaligus menjawab "AI
 dibandingkan dengan apa".
 
 **[KLIK]**
@@ -120,15 +120,24 @@ dibandingkan dengan apa".
 
 > Bukti kami masih dua lapis, dan kami jujur soal itu. Lapis pertama simulasi: tangki seribu liter
 > cukup untuk sekitar tiga jam nyala kompor per hari di tujuh puluh lima persen skenario. Lapis kedua
-> sedang berjalan: tiga sel tiga puluh liter dengan sisa pangan asli SPPG. Saya tunjukkan datanya.
+> sedang berjalan: tiga sel tiga puluh liter dengan sisa pangan asli SPPG, hari ke-[ ___ ]. Saya
+> tunjukkan datanya.
 
-**[DEMO] (50 dtk).** Operator membuka aplikasi DIGESTRA (exe atau APK; cadangan `dashboard/index.html`).
+**[DEMO] (50 dtk).** Operator membuka aplikasi DIGESTRA. Pakai **exe di laptop** supaya tombol
+keyboard jalan (`1` Tangki, `2` Peringatan, `3` Pesan, `4` Timbang, `5` Laporan, `6` AI, `7` Dampak,
+`8` Pengaman, `Spasi` putar/jeda, `B` mode booth). Kalau pakai APK di HP, ketuk ikon di rail
+(Peringatan → Timbang → Laporan) dan tombol ▶. Cadangan: `dashboard/index.html`.
 
 | Detik | Operator | Pembicara 2 |
 |---|---|---|
 | 0–20 | Tekan `2` (Peringatan), lalu `Spasi` untuk putar ulang | "Sel A tanpa AI, Sel B diatur AI, Sel C sengaja diisi berlebih. Garis kuning: peringatan dini dari AI. Garis merah: pH turun di bawah 6,5. Peringatan muncul **[ ___ ] jam** lebih awal daripada alarm pH biasa." |
 | 20–35 | Tekan `4` (Timbang), ketuk sekat nasi lalu lauk | "Di SPPG, petugas cukup menuang dan menekan satu tombol." |
 | 35–50 | Tekan `5` (Laporan), lalu `Tabel` | "Rekap empat kategori Perban langsung jadi, siap dicetak untuk laporan ke pemda." |
+
+Kalimat cadangan kalau uji Sel A/B/C **belum mulai** atau baru jalan beberapa hari: ganti "sedang
+berjalan… hari ke-[ ___ ]" dengan *"Lapis kedua adalah tiga sel uji tiga puluh liter yang sedang kami
+rakit. Ini dasbornya, dengan data contoh yang formatnya sama dengan log alat kami."* Jangan bilang
+"sedang berjalan" kalau sel belum diisi.
 
 Kalimat cadangan kalau data Sel C belum menunjukkan asam: *"Sel C belum turun di bawah 6,5. Grafik
 ini memakai data contoh yang formatnya sama dengan log alat kami."* Badge "DATA CONTOH" di layar
@@ -146,7 +155,7 @@ di booth kami".
 ### Slide 7 · Dampak dan model bisnis (40 dtk, ±90 kata) · Pembicara 1
 
 > Kalau dihitung energinya saja, nilainya kecil, dan kami tidak menutupinya. Nilai terbesarnya ada
-> di sampah yang tidak lagi ditimbun: sekitar empat belas kilogram per hari per SPPG, lima ton per
+> di sampah yang tidak lagi ditimbun: targetnya empat belas kilogram per hari per SPPG, lima ton per
 > tahun. Di dua ratus SPPG Kota Bandung, sekitar seribu ton per tahun.
 >
 > Model bisnisnya dua tahap. **Produk pembuka**: stasiun timbang dan laporan BGN otomatis. Ini
@@ -204,6 +213,7 @@ Tambahan di atas versi 5 menit, urut prioritas:
 | Jangan | Gantinya |
 |---|---|
 | "hasil uji kami menunjukkan 0,97 m³" | "simulasi kami memperkirakan…" |
+| "14 kg/hari dialihkan" sebagai fakta | "target 14 kg/hari" (belum ada klaster yang jalan) |
 | "AI mengendalikan tangki / katup" | "AI memberi saran; aktuator dan pengaman tidak disentuh AI" |
 | "lima kategori Perban" | "empat kategori Perban, ditambah non-pangan" |
 | "pendanaan SPPG dihentikan" | "sanksi sampai penghentian operasional" (Pasal 17) |
