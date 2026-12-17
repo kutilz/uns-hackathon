@@ -1,0 +1,69 @@
+/* Promo iPad: motion graphics berulang. Semua ukuran dalam em dari satu satuan layar, mendatar maupun tegak. */
+#v-promo {
+  inset: 0; padding: 0; z-index: 4; overflow: hidden; background: var(--biru); transform: none;
+  --biru: #2358A4; --tua: #14213A; --putih: #fff; --api: #F2921F; --kuning: #FFC93C; --hijau: #17894A; --merah: #D9402B; --langit: #BFD6F5;
+  font-size: min(1vw, 1.42vh); line-height: 1; cursor: none;
+}
+#v-promo .sc { position: absolute; inset: 0; display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; gap: 4em; padding: 3.5em 7em 9.5em; overflow: hidden; visibility: hidden; }
+#v-promo .sc > * { min-width: 0; min-height: 0; }
+#v-promo .art { width: 100%; height: 100%; max-height: 56em; overflow: visible; }
+#v-promo h2 { font-size: 8.6em; line-height: 1.04; letter-spacing: -.04em; font-weight: 800; }
+#v-promo h2.kecil { font-size: 7.2em; }
+#v-promo p { font-size: 3.3em; line-height: 1.35; font-weight: 600; margin-top: 1em; }
+/* kata muncul dari balik garis; ruang bawah supaya ekor huruf g/p tidak terpotong */
+#v-promo .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .05em .16em 0; margin-bottom: -.12em; }
+#v-promo .w > i { display: inline-block; font-style: normal; will-change: transform; }
+#v-promo .pita { position: absolute; inset: 0; visibility: hidden; }
+#v-promo .lingkar { position: absolute; width: 10em; height: 10em; margin: -5em 0 0 -5em; border-radius: 50%; visibility: hidden; }
+
+#v-promo .inti { position: absolute; z-index: 9; left: 50%; bottom: 2em; translate: -50% 0; display: flex; align-items: center; gap: 1.2em; background: #fff; color: var(--tua); border-radius: 9em; padding: .9em 2.4em .9em 1.1em; white-space: nowrap; }
+#v-promo .inti img { width: 4.4em; height: 4.4em; }
+#v-promo .inti b { font-size: 2.7em; font-weight: 800; color: var(--biru); letter-spacing: -.01em; }
+#v-promo .inti span { font-size: 2.5em; font-weight: 700; }
+
+#p-logo { background: var(--biru); color: #fff; }
+#v-promo #p-logo, #v-promo #p-akhir { grid-template-columns: 1fr; justify-items: center; align-content: center; gap: 0; padding: 5em 7em; }
+#v-promo .lockup { width: 78em; max-width: 88%; height: auto; overflow: visible; }
+#v-promo #p-logo p { font-size: 4em; text-align: center; margin-top: 1.1em; font-weight: 700; }
+
+#p-sppg { background: #BFE3F7; color: var(--tua); }
+#p-mbg { background: var(--api); color: var(--tua); }
+#p-buang { background: var(--tua); color: #fff; }
+#p-olah { background: var(--hijau); color: #fff; }
+#v-promo .tumpuk { display: grid; } #v-promo .tumpuk > * { grid-area: 1 / 1; }
+#v-promo #p-olah h2 { font-size: 8.9em; }
+#v-promo #p-sppg h2 { font-size: 7.4em; }
+#v-promo #p-sppg .teks, #v-promo #p-mbg .teks { align-self: start; margin-top: 3em; }
+#v-promo #p-ai h2 { font-size: 7.5em; }
+#v-promo .teks { position: relative; z-index: 1; }
+#p-mudah { background: var(--kuning); color: var(--tua); }
+#v-promo .langkah { list-style: none; margin: 3.4em 0 0; padding: 0; display: grid; gap: 1.5em; }
+#v-promo .langkah li { display: flex; align-items: center; gap: 1.6em; }
+#v-promo .langkah b { width: 1.75em; height: 1.75em; font-size: 4em; border-radius: 50%; display: grid; place-items: center; background: var(--tua); color: var(--kuning); font-weight: 800; flex: none; }
+#v-promo .langkah span { font-size: 4.7em; font-weight: 800; letter-spacing: -.025em; }
+#p-ai { background: var(--biru); color: #fff; }
+#p-lapor { background: #fff; color: var(--tua); }
+#p-aman { background: var(--api); color: var(--tua); }
+#v-promo .gelap { position: absolute; inset: 0; background: #0B1220; opacity: 0; }
+#v-promo #p-aman > :not(.gelap) { position: relative; }
+#p-kata { background: var(--kuning); }
+#v-promo #p-kata { display: block; padding: 0; }
+#v-promo .miring { position: absolute; left: -20%; right: -20%; top: 50%; display: grid; gap: .6em; transform: translateY(-50%) rotate(-7deg); }
+#v-promo .baris { white-space: nowrap; font-size: 15.5em; line-height: .98; font-weight: 800; letter-spacing: -.04em; will-change: transform; width: max-content; }
+#p-akhir { background: var(--biru); color: #fff; }
+#v-promo .ajak { display: flex; align-items: center; gap: 4em; margin-top: 5.4em; }
+#v-promo .ajak h2 { font-size: 6.1em; max-width: 9.5em; }
+#v-promo .ajak p { font-size: 2.7em; margin-top: .7em; }
+#v-promo .qr { background: #fff; border-radius: 2em; padding: 1.7em; width: 21em; flex: none; } #v-promo .qr svg { width: 100%; height: auto; }
+
+@media (orientation: portrait) {
+  #v-promo { font-size: min(1.3vw, 1vh); }
+  #v-promo .sc { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 4em; padding: 8em 6em 11em; align-items: start; }
+  #v-promo .inti { font-size: .76em; }
+  #v-promo #p-logo, #v-promo #p-akhir { grid-template-rows: none; align-content: center; }
+  #v-promo .lockup { width: 64em; }
+  #v-promo .art { max-height: 66em; }
+  #v-promo #p-sppg .teks, #v-promo #p-mbg .teks { margin-top: 0; }
+  #v-promo .langkah { margin-top: 2.6em; gap: 1em; }
+  #v-promo .ajak { flex-direction: column; text-align: center; gap: 4em; margin-top: 7em; }
+}

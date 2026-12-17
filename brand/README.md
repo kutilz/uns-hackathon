@@ -19,6 +19,7 @@ wordmark 0,903. Perbandingan berdampingan: `sumber/banding_tanda.png`, `sumber/b
 ```
 python brand/make_logo.py      # SVG: mark, lockup, icon; varian biru & putih (--cek: skor IoU)
 node brand/render_png.js       # PNG ke brand/png/ (Chromium headless, gambar statis)
+python brand/make_lencana.py   # 4 lencana fitur -> brand/lencana/*.svg (trace dari sumber/lencana_gemini.jpg)
 python brand/pelat_nama.py     # pelat nama 3 sel uji -> brand/pelat_nama/*.svg + cetak.html
 node brand/render_png.js --pdf brand/pelat_nama/cetak.html brand/pelat_nama/pelat_nama.pdf
 ```
@@ -48,6 +49,11 @@ lalu buat ulang ikon aplikasi. Gambar di deck harus diganti manual.
 
 ## Pelat nama
 
-Spek hanya diisi kalau ada dasarnya di repo. Yang belum diukur dibiarkan `[ ___ ]`: tegangan pemanas,
-tekanan gas maksimum sel 30 L, dan berat kosong. Angka 1,8 kPa (water seal 18 cm) milik rancangan Tote,
-bukan sel mini. Selama `QR_URL = None`, QR berisi teks model + SN; isi URL kalau manual/data sudah punya alamat.
+Tegangan pemanas (220 V AC), tekanan gas maksimum (1,5 kPa), dan berat kosong (6,5 kg) adalah **asumsi
+generik** (11 Des 2026) untuk cetak foto dokumentasi saja, belum diukur. Jangan dikutip sebagai spek di
+proposal/pitch; ganti dengan hasil ukur. Angka 1,8 kPa (water seal 18 cm) milik rancangan Tote, bukan sel mini.
+QR mengarah ke https://digestra.pages.dev (`QR_URL`; `None` → teks model + SN).
+Di atas kaki ada 4 lencana fitur buatan sendiri (EDGE AI, IoT MONITORING, FAIL-SAFE, WASTE-TO-ENERGY;
+di-trace dari konsep Gemini, Alternatif A segel bulat, diwarnai hitam dan ditebalkan supaya mencolok, `make_lencana.py`). Baris standar hanya rujukan simbol/material (ISO 7010, ISO 7000/IEC 60417, kode resin HDPE 2), sengaja **tanpa**
+tanda SNI/CE/TKDN karena alat belum disertifikasi. Kaki label: pita, bendera, dan hati merah putih.
+Cetak A4: `brand/pelat_nama/pelat_nama_A4.pdf` (A4 tegak, 2 pelat per halaman, dilebarkan maksimal: kartu ~187 × 133 mm, cetak skala 100%), dari `cetak_A4.html`.

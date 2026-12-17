@@ -1,0 +1,23 @@
+Buatkan satu gambar berisi 4 lencana (badge) yang sejenis, berjajar dari kiri ke kanan di atas latar putih polos. Lencana ini untuk pelat nama (nameplate) sebuah alat bernama DIGESTRA, yaitu digester anaerob pintar ukuran 30 liter yang mengolah sisa makanan menjadi biogas. Alat ini dilengkapi sensor IoT dan AI yang berjalan offline di Raspberry Pi.
+
+Fungsinya seperti deretan logo sertifikasi di label produk elektronik, tetapi ini lencana fitur buatan kami sendiri, BUKAN tanda sertifikasi.
+
+Isi 4 lencana (teks bahasa Inggris, huruf kapital):
+1. "EDGE AI" dengan teks kecil "OFFLINE". Ikon: chip/prosesor atau otak sederhana, tanpa simbol awan.
+2. "IoT MONITORING". Ikon: gelombang sinyal atau sensor dengan garis grafik.
+3. "FAIL-SAFE" dengan teks kecil "AI-INDEPENDENT". Ikon: perisai dengan katup atau gembok. Maknanya: fungsi keselamatan (katup, water seal, termostat) bekerja tanpa AI.
+4. "WASTE-TO-ENERGY". Ikon: daun atau sisa makanan yang berubah jadi nyala api biogas, dengan panah melingkar.
+
+Gaya:
+- Satu keluarga desain: bentuk luar sama (pilih segel bulat ATAU perisai), tebal garis sama, tata letak teks sama.
+- Flat vector, ikon garis (line icon) sederhana, tanpa gradasi, bayangan, efek 3D, atau tekstur.
+- Maksimal 2 warna: biru #2358A4 dan biru tua #17579F (boleh ditambah putih). Harus tetap terbaca kalau dicetak satu warna.
+- Nanti dicetak kecil, diameter sekitar 12 mm di kertas A4, jadi detail harus minim, teks tebal dan pendek, ikon besar dan jelas.
+- Font sans-serif tebal yang geometris (mirip Montserrat Bold / DIN).
+
+Larangan:
+- Jangan mirip tanda sertifikasi asli: ISO, CE, SNI, TKDN, TÜV, UL, FCC, RoHS, Energy Star, label halal.
+- Jangan pakai kata "CERTIFIED", "APPROVED", "STANDARD", "COMPLIANT", atau nomor standar.
+- Jangan ada logo merek lain.
+
+Buat 2 alternatif: (A) segel bulat dengan teks melingkar di tepi, (B) perisai atau lencana bersudut membulat dengan teks lurus di bawah ikon. Untuk tiap alternatif, tampilkan juga versi satu warna (biru di atas putih) dan versi negatif (putih di atas biru #17579F).

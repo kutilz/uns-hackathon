@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panel DIGESTRA">
+<title>Panel DIGESTRA</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="dasar.css">
+<style>
+  body { background: #101A2C; color: #E8EEF7; font-size: 16px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  main { max-width: 520px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 22px; }
+  h2 { font-size: 15px; font-weight: 800; color: #A9B9D2; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: baseline; }
+  h2 span { font-weight: 600; }
+  .sambung { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sambung div { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #C9D4E6; }
+  .sambung i { width: 11px; height: 11px; border-radius: 50%; background: #E2533A; flex: none; }
+  .sambung .ya i { background: #2CC07F; }
+  .kini { background: #1B2942; border-radius: 16px; padding: 13px 15px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; border-left: 6px solid var(--w, #2CC07F); }
+  .kini b { font-size: 20px; font-weight: 800; }
+  .kini span { color: #A9B9D2; font-size: 14px; font-variant-numeric: tabular-nums; grid-column: 1; }
+  button { border: 0; border-radius: 14px; background: #22324F; color: #E8EEF7; font-weight: 800; min-height: 54px; padding: 10px 12px; cursor: pointer; transition: transform .1s, background .2s; }
+  button:active { transform: scale(.96); }
+  button:focus-visible { outline: 3px solid #A9C6F2; outline-offset: 2px; }
+  #btnAuto { grid-row: 1 / 3; grid-column: 2; min-height: 48px; }
+  #btnAuto.on { background: #2CC07F; color: #06281A; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .sk { min-height: 66px; font-size: 18px; text-align: left; padding-left: 18px; position: relative; overflow: hidden; }
+  .sk::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--c); }
+  .sk.on { background: var(--c); color: #fff; }
+  .sk.lebar { grid-column: 1 / 3; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: #1B2942; border-radius: 14px; padding: 4px; }
+  .seg button { background: transparent; min-height: 46px; padding: 6px 4px; font-size: 15px; color: #C9D4E6; border-radius: 11px; }
+  .seg button.on { background: #E8EEF7; color: #14213A; }
+  .kat { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .kat button { grid-column: span 2; font-size: 15px; min-height: 50px; padding: 6px 4px; border-bottom: 5px solid var(--c); }
+  .kat button:nth-child(n+4) { grid-column: span 3; }
+  .kat button.on { background: var(--c); color: #14213A; }
+  .geser { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; margin: 14px 2px; }
+  .geser output { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+  input[type=range] { width: 100%; height: 40px; accent-color: #5B8FE0; margin: 0; }
+  .utama { background: #2F6BC4; color: #fff; }
+  .lihat { display: grid; gap: 10px; }
+  .lihat .br { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+  .lihat .seg button { font-size: 13.5px; }
+  .kecil { background: transparent; color: #A9B9D2; font-size: 14px; min-height: 44px; }
+  #galat { background: #7A2416; color: #fff; border-radius: 14px; padding: 12px 15px; font-weight: 700; line-height: 1.4; }
+</style>
+</head>
+<body>
+<main>
+  <div class="sambung" id="sambung"><div data-d="server"><i></i>Server</div><div data-d="laptop"><i></i>Laptop</div><div data-d="ipad"><i></i>iPad</div><div data-d="alat"><i></i>Alat</div></div>
+  <div id="galat" hidden>Server tidak terjangkau. Layar tetap jalan sendiri. Cek WiFi HP ini dan jendela server di laptop.</div>
+
+  <div class="kini" id="kini"><b id="kJudul">-</b><span id="kIsi"></span><button id="btnAuto">Otomatis</button></div>
+
+  <section>
+    <h2>Skenario</h2>
+    <div class="seg" id="pilTangki" style="margin-bottom:9px"></div>
+    <div class="g2" id="skenario"></div>
+  </section>
+
+  <section>
+    <h2>Timbangan <span id="totHari"></span></h2>
+    <div class="kat" id="kat"></div>
+    <div class="geser"><input type="range" id="berat" min="200" max="8000" step="50" value="2500" aria-label="Berat"><output id="beratLbl"></output></div>
+    <div class="g2"><button id="btnBeban">Taruh ember</button><button id="btnCatat" class="utama">Catat</button></div>
+  </section>
+
+  <section>
+    <h2>Yang tampil di layar</h2>
+    <div class="lihat" id="lihat"></div>
+  </section>
+
+  <button class="kecil" id="btnKosong">Kosongkan catatan timbang</button>
+</main>
+<script src="engine.js"></script>
+<script src="sambung.js"></script>
+<script>
+(function () {
+  const M = Mesin, S = Sambung, $ = (s) => document.querySelector(s);
+  const koma = (v, d) => v.toFixed(d).replace('.', ',');
+  const WARNA = { normal: '#1B8F4B', peringatan: '#C0660F', asam: '#C2341D', pulih: '#2478C2', dingin: '#2B8FA8', tekanan: '#8A5CC9', listrik: '#5D6C82' };
+  const JUDUL = { aman: 'Semua aman', waspada: 'Mulai asam', asam: 'Asam', pulih: 'Membaik', dingin: 'Dingin', tekanan: 'Gas berlebih', listrik: 'Listrik padam' };
+  const W_ST = { aman: 'normal', waspada: 'peringatan', asam: 'asam', pulih: 'pulih', dingin: 'dingin', tekanan: 'tekanan', listrik: 'listrik' };
+  let tangki = 'C', kat = 'sayur';
+
+  async function kirim(p) {
+    if (navigator.vibrate) navigator.vibrate(15);
+    try { await S.perintah(p); } catch (e) { S.sukses = 0; }
+    gambar();
+  }
+  const tombol = (wadah, daftar, klik) => {
+    $(wadah).innerHTML = '';
+    for (const [id, nama, warna, kelas] of daftar) {
+      const b = document.createElement('button');
+      b.textContent = nama; b.dataset.id = id; b.className = kelas || '';
+      if (warna) b.style.setProperty('--c', warna);
+      b.onclick = () => klik(id);
+      $(wadah).appendChild(b);
+    }
+  };
+  tombol('#pilTangki', M.TANGKI.map((k) => [k, 'Tangki ' + k]), (k) => { tangki = k; gambar(); });
+  tombol('#skenario', Object.entries(M.SKENARIO).map(([id, s]) => [id, s.nama, WARNA[id], 'sk' + (id === 'normal' ? ' lebar' : '')]), (s) => kirim({ aksi: 'skenario', s, k: tangki }));
+  tombol('#kat', M.KATEGORI.map((x) => [x.id, x.nama, x.warna]), (k) => { kat = k; gambar(); });
+  const LIHAT = {
+    laptop: [['auto', 'Ikut'], ['pantau', 'Tangki'], ['timbang', 'Timbang'], ['pengaman', 'Aman'], ['video', 'Video']],
+    ipad: [['auto', 'Promo'], ['info', 'Info'], ['timbang', 'Timbang'], ['pengaman', 'Aman'], ['video', 'Video']],
+    alat: [['auto', 'Ikut'], ['timbang', 'Timbang'], ['tangki', 'Tangki']],
+  };
+  $('#lihat').innerHTML = [['laptop', 'Laptop'], ['ipad', 'iPad'], ['alat', 'Alat']].map(([d, n]) => `<div class="br">${n}<div class="seg" id="lh-${d}"></div></div>`).join('');
+  for (const d in LIHAT) tombol('#lh-' + d, LIHAT[d], (v) => kirim({ aksi: 'layar', d, v }));
+  const g = () => +$('#berat').value;
+  $('#berat').oninput = () => gambar();
+  $('#btnAuto').onclick = () => kirim({ aksi: 'auto' });
+  $('#btnBeban').onclick = () => kirim(M.potret(S.st, S.kini()).timbang.g > 30 ? { aksi: 'beban', g: 0 } : { aksi: 'beban', g: g(), kat });
+  $('#btnCatat').onclick = () => kirim({ aksi: 'catat', kat, g: g() });
+  $('#btnKosong').onclick = () => { if (confirm('Kosongkan semua catatan timbang?')) kirim({ aksi: 'kosongkan' }); };
+
+  function nyala(wadah, id) { document.querySelectorAll(wadah + ' button').forEach((b) => { const on = b.dataset.id === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+  function gambar() {
+    const kini = S.kini(), p = M.potret(S.st, kini), t = p.t[tangki], ok = S.tersambung(), auto = S.st.mode === 'auto';
+    $('#galat').hidden = ok || Date.now() - mulai < 4000;
+    for (const n of document.querySelectorAll('#sambung div')) {
+      const d = n.dataset.d, h = S.hidup && S.hidup[d];
+      n.classList.toggle('ya', d === 'server' ? ok : ok && h != null && h < 6000);
+    }
+    $('#kini').style.setProperty('--w', WARNA[W_ST[p.stat]]);
+    $('#kJudul').textContent = JUDUL[p.stat] + (p.stat === 'aman' || p.stat === 'listrik' ? '' : ', tangki ' + p.utama);
+    $('#kIsi').textContent = `${tangki}: pH ${koma(t.ph, 2)}, ${koma(t.suhu, 1)} °C, gas ${koma(t.gas, 1)} L`;
+    $('#btnAuto').classList.toggle('on', auto);
+    nyala('#pilTangki', tangki); nyala('#kat', kat); nyala('#skenario', auto ? '' : t.skenario);
+    for (const d in LIHAT) nyala('#lh-' + d, S.st.layar[d]);
+    $('#beratLbl').textContent = koma(g() / 1000, 2) + ' kg';
+    $('#btnBeban').textContent = p.timbang.g > 30 ? 'Angkat ember' : 'Taruh ember';
+    $('#totHari').textContent = 'hari ini ' + koma(p.timbang.jumlah / 1000, 1) + ' kg';
+  }
+  const mulai = Date.now();
+  setInterval(gambar, 300); gambar();
+  S.mulaiTanya('hp', 600);
+})();
+</script>
+</body>
+</html>

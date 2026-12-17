@@ -28,3 +28,11 @@ data_digestra/
 # AI: keluaran dari data contoh (dibuat ulang oleh python -m digestra_ai ...)
 ai/keluaran_contoh/
 __pycache__/
+
+# Booth: keadaan terakhir panel dan node.exe portabel
+booth/state.json
+booth/node.exe
+
+# Cache wrangler (info akun) dan keluaran slicer Bambu
+.wrangler/
+result.json

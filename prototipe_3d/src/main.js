@@ -5,10 +5,21 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import dasborJpg from './aset/dasbor.jpg';
+import lockupSvg from '../../brand/digestra-lockup.svg';
+import qrSvg from './aset/qr.svg';
 
 // ---------------------------------------------------------------- parameter
 // src: sumber angka. listing = dari listing marketplace/RAB, estimasi = tebakan, atur = bebas diatur
 const PARAMS = [
+  { sec: 'Booth (info panitia 12 Des)' },
+  { k: 'boothW', label: 'Booth, lebar', v: 150, src: 'panitia', step: 5 },
+  { k: 'boothD', label: 'Booth, kedalaman', v: 150, src: 'panitia', step: 5 },
+  { k: 'btW', label: 'Meja panitia, panjang', v: 120, src: 'panitia', step: 1 },
+  { k: 'btD', label: 'Meja panitia, lebar', v: 51, src: 'panitia', step: 1 },
+  { k: 'btH', label: 'Meja panitia, tinggi', v: 80, src: 'panitia', step: 1 },
+  { k: 'chairW', label: 'Kursi, lebar', v: 42, src: 'estimasi', step: 1 },
+  { k: 'chairD', label: 'Kursi, kedalaman', v: 45, src: 'estimasi', step: 1 },
   { sec: 'Drum 30 L (tong tutup pengunci)' },
   { k: 'drumH', label: 'Tinggi drum + tutup', v: 54, src: 'listing (foto)', step: 0.5 },
   { k: 'mouthD', label: 'Diameter mulut/tutup', v: 28, src: 'listing (foto)', step: 0.5 },
@@ -37,7 +48,7 @@ const PARAMS = [
   { k: 'bucketBot', label: 'Ember 20 L, diameter bawah', v: 26, src: 'estimasi', step: 0.5 },
   { k: 'bucketH', label: 'Ember 20 L, tinggi + tutup', v: 34, src: 'estimasi', step: 0.5 },
   { k: 'nestStep', label: 'Ember ditumpuk: tambahan tinggi per ember', v: 5, src: 'estimasi', step: 0.5 },
-  { sec: 'Meja dan jarak' },
+  { sec: 'Meja dan jarak (tata letak tanpa booth)' },
   { k: 'cellCount', label: 'Jumlah sel dibawa (1 sampai 3)', v: 3, src: 'atur', step: 1 },
   { k: 'tableW', label: 'Meja demo, panjang', v: 180, src: 'acuan (meja lipat)', step: 5 },
   { k: 'tableD', label: 'Meja demo, lebar', v: 75, src: 'acuan', step: 5 },
@@ -49,7 +60,7 @@ const PARAMS = [
 const P = {};
 PARAMS.forEach(p => { if (p.k) P[p.k] = p.v; });
 
-const STATE = { layout: 'depan', xray: false, insulation: true, dims: true, labels: true, human: true, ortho: false };
+const STATE = { layout: 'booth1', wall: true, xray: false, insulation: true, dims: true, labels: true, human: true, ortho: false };
 
 // ---------------------------------------------------------------- scene
 const app = document.getElementById('viewport');
@@ -127,6 +138,9 @@ mat('human', { color: 0xa9aeb3, roughness: 0.8, transparent: true, opacity: 0.55
 mat('screen', { color: 0x16324a, roughness: 0.2, emissive: 0x0b2238, emissiveIntensity: 0.6 });
 mat('laptop', { color: 0x9aa0a6, metalness: 0.4, roughness: 0.4 });
 mat('cardboard', { color: 0xb88b57, roughness: 0.9 });
+mat('carpet', { color: 0xdfe7f2, roughness: 0.95 });
+mat('wall', { color: 0xf7f7f4, roughness: 0.95 });
+mat('chair', { color: 0x34495e, roughness: 0.8 });
 mat('cable', { color: 0x2b2b2b, roughness: 0.6 });
 
 const CAT = [ // 4 kategori Perban + non-pangan
@@ -394,19 +408,18 @@ function buildButtonPanel() { // panel 5 tombol arcade 30 mm + OLED + ESP32 + RT
 }
 
 // ---------------------------------------------------------------- meja, laptop, RPi, manusia
-function buildTable() {
+function buildTable(w = P.tableW, d = P.tableD, h = P.tableH) {
   const g = new THREE.Group();
-  const { tableW: w, tableD: d, tableH: h } = P;
   g.add(mesh(new THREE.BoxGeometry(w, 2.5, d), M.wood, 0, h - 1.25, 0));
   [-1, 1].forEach(sx => [-1, 1].forEach(sz => g.add(mesh(new THREE.CylinderGeometry(1.6, 1.6, h - 2.5, 10), M.tableLeg, sx * (w / 2 - 6), (h - 2.5) / 2, sz * (d / 2 - 6)))));
   return g;
 }
-function buildLaptop() {
+function buildLaptop(tex = null) {
   const g = new THREE.Group();
   g.add(mesh(new THREE.BoxGeometry(34, 2, 24), M.laptop, 0, 1, 0));
   const scr = new THREE.Group();
   scr.add(mesh(new THREE.BoxGeometry(34, 22, 1), M.laptop, 0, 11, 0));
-  scr.add(mesh(new THREE.PlaneGeometry(31, 19), M.screen, 0, 11, 0.55));
+  scr.add(mesh(new THREE.PlaneGeometry(31, 19), tex ? new THREE.MeshBasicMaterial({ map: tex }) : M.screen, 0, 11, 0.55));
   scr.position.set(0, 2, -12); scr.rotation.x = -0.25;
   g.add(scr);
   const l = label('Laptop dasbor', 'lbl lbl-part'); l.position.set(0, 28, -10); g.add(l);
@@ -425,7 +438,7 @@ function buildPartsBox() {
   const l = label('Kardus: platform, panel, laptop, RPi, adaptor', 'lbl lbl-part'); l.position.set(0, 36, 0); g.add(l);
   return g;
 }
-function buildHuman() {
+function buildHuman(text = 'Orang 170 cm') {
   const g = new THREE.Group();
   const s = 170 / 175;
   const add = (geo, x, y, z) => g.add(mesh(geo, M.human, x * s, y * s, z * s));
@@ -436,12 +449,12 @@ function buildHuman() {
   add(new THREE.CapsuleGeometry(4.5, 55, 4, 10), 24, 112, 0);
   add(new THREE.SphereGeometry(10.5, 20, 16), 0, 162, 0);
   g.traverse(o => { o.castShadow = false; });
-  const l = label('Orang 170 cm', 'lbl lbl-part'); l.position.set(0, 180, 0); g.add(l);
+  const l = label(text, 'lbl lbl-part'); l.position.set(0, 180, 0); g.add(l);
   return g;
 }
 
 // ---------------------------------------------------------------- tata letak
-let root = null, dimGroup = null, human = null;
+let root = null, dimGroup = null, human = null, boothInfo = null;
 const box3 = new THREE.Box3();
 const groupsForSummary = {};
 
@@ -454,8 +467,7 @@ function placeOnFloor(obj, x, z) { // geser obj supaya kotak luarnya mulai di (x
   obj.position.z += z - b.min.z;
 }
 
-function buildCellRow(gap) {
-  const n = Math.min(3, Math.max(1, Math.round(P.cellCount)));
+function buildCellRow(gap, n = Math.min(3, Math.max(1, Math.round(P.cellCount)))) {
   const row = new THREE.Group(); row.name = n === 1 ? '1 sel' : `Deret ${n} sel`;
   let x = 0;
   ['Sel A', 'Sel B', 'Sel C'].slice(0, n).forEach((nm, i) => {
@@ -534,6 +546,163 @@ function layoutTransport(root) {
   Object.assign(groupsForSummary, { row, station: null, table: null, buckets: stack });
 }
 
+// ---------------------------------------------------------------- booth hackathon (info panitia 12 Des 2026)
+// Pusat booth di (0, 0). +z = depan (sisi pengunjung). Dinding belakang dan posisi stopkontak belum dipastikan panitia.
+const LISTRIK_W = 2 * 220; // 1 stopkontak 2 A
+const TEX = {};
+function dasborTexture() {
+  if (!TEX.dasbor) { TEX.dasbor = new THREE.TextureLoader().load(dasborJpg); TEX.dasbor.colorSpace = THREE.SRGBColorSpace; }
+  return TEX.dasbor;
+}
+function posterTexture() {
+  if (TEX.poster) return TEX.poster;
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 800;
+  const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1200, 800);
+  x.fillStyle = '#2358A4'; x.fillRect(0, 770, 1200, 30);
+  x.fillStyle = '#16324a'; x.font = '700 78px system-ui, "Segoe UI", sans-serif';
+  x.fillText('Sisa makanan', 80, 420); x.fillText('jadi gas masak.', 80, 515);
+  x.fillStyle = '#2358A4'; x.font = '600 44px system-ui, "Segoe UI", sans-serif';
+  x.fillText('digestra.pages.dev', 80, 640);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const draw = (src, ...r) => { const i = new Image(); i.onload = () => { x.drawImage(i, ...r); t.needsUpdate = true; }; i.src = src; };
+  draw(lockupSvg, 80, 90, 720, 170);
+  draw(qrSvg, 850, 380, 270, 270);
+  return (TEX.poster = t);
+}
+function buildChair() { // kursi menghadap +z
+  const g = new THREE.Group();
+  const w = P.chairW, d = P.chairD;
+  g.add(mesh(new RoundedBoxGeometry(w, 4, d, 2, 1.5), M.chair, 0, 43, 0));
+  const back = mesh(new RoundedBoxGeometry(w, 30, 3, 2, 1.2), M.chair, 0, 68, -d / 2 + 1.5);
+  g.add(back);
+  [-1, 1].forEach(sx => {
+    g.add(mesh(new THREE.CylinderGeometry(1, 1, 41, 8), M.tableLeg, sx * (w / 2 - 2), 20.5, d / 2 - 2));
+    g.add(mesh(new THREE.CylinderGeometry(1, 1, 80, 8), M.tableLeg, sx * (w / 2 - 2), 40, -d / 2 + 1.5));
+  });
+  return g;
+}
+function buildSeated(text) { // orang duduk, menghadap +z, pusat = pusat kursi
+  const g = new THREE.Group();
+  const add = (geo, x, y, z, rx = 0) => { const m = mesh(geo, M.human, x, y, z); m.rotation.x = rx; m.castShadow = false; g.add(m); };
+  [-9, 9].forEach(x => {
+    add(new THREE.CapsuleGeometry(6, 32, 4, 12), x, 51, 8, Math.PI / 2);
+    add(new THREE.CapsuleGeometry(5, 32, 4, 12), x, 22, 26);
+  });
+  add(new THREE.CapsuleGeometry(15, 34, 6, 16), 0, 76, -6);
+  [-21, 21].forEach(x => add(new THREE.CapsuleGeometry(4, 40, 4, 10), x, 78, -2, -0.35));
+  add(new THREE.SphereGeometry(10.5, 20, 16), 0, 120, -4);
+  const l = label(text, 'lbl lbl-part'); l.position.set(0, 137, -4); g.add(l);
+  return g;
+}
+function layoutBooth(root, nCell) {
+  const W = P.boothW, D = P.boothD, tw = P.btW, td = P.btD, top = P.btH;
+  const gap = 3; // celah antar barang
+  const isi = new THREE.Group(); isi.name = 'Isi booth'; // barang yang harus muat di batas booth
+  root.add(isi);
+
+  // lantai booth
+  const lantai = mesh(new THREE.BoxGeometry(W, 0.4, D), M.carpet, 0, 0.1, 0);
+  lantai.castShadow = false; root.add(lantai);
+
+  // dinding belakang + poster
+  if (STATE.wall) {
+    const wall = new THREE.Group();
+    wall.add(mesh(new THREE.BoxGeometry(W, 200, 2), M.wall, 0, 100, -D / 2 - 1.2));
+    const ps = mesh(new THREE.PlaneGeometry(105, 70), new THREE.MeshStandardMaterial({ map: posterTexture(), roughness: 0.9 }), 0, 155, -D / 2);
+    ps.castShadow = false; wall.add(ps);
+    const l = label('Dinding belakang: belum dipastikan panitia', 'lbl lbl-part'); l.position.set(0, 206, -D / 2); wall.add(l);
+    root.add(wall);
+  }
+
+  // meja panitia di belakang, di atasnya: laptop (kiri), timbang (tengah), panel tombol (kanan)
+  const zt = -D / 2 + td / 2;
+  const table = buildTable(tw, td, top); table.name = 'Meja panitia'; table.position.z = zt; isi.add(table);
+  const lap = buildLaptop(dasborTexture()); lap.position.set(-tw / 2 + 20, top, zt + 2); isi.add(lap);
+  const station = new THREE.Group(); station.name = 'Stasiun timbang';
+  station.add(buildScaleStation(true));
+  const pan = buildButtonPanel(); pan.position.set(P.platW / 2 + 16, 0, td / 2 - 10); station.add(pan);
+  station.position.set(-tw / 2 + 41 + P.platW / 2, top, zt); isi.add(station);
+  const rpi = buildRPi(); rpi.position.set(tw / 2 - 12, top, zt - td / 2 + 9); isi.add(rpi);
+
+  // 4 ember lain di kolong meja (dua yang terakhir ditumpuk)
+  const under = new THREE.Group(); under.name = 'Ember (kolong meja)';
+  const step = P.bucketTop + 2;
+  CAT.slice(1).forEach((c, i) => {
+    const b = buildBucket(c, i !== 2);
+    b.position.set((Math.min(i, 2) - 1) * step, i === 3 ? P.nestStep : 0, zt); under.add(b);
+  });
+  isi.add(under);
+
+  // sel uji di lantai
+  const row = buildCellRow(nCell === 1 ? 0 : P.cellGap, nCell);
+  const rb = measure(row), rs = size(rb);
+  const zRow = -D / 2 + td + gap;
+  row.position.z = zRow - rb.min.z;
+  row.position.x = nCell === 1 ? -W / 2 + 2 - rb.min.x : -(rb.min.x + rb.max.x) / 2;
+  isi.add(row);
+
+  // 2 kursi panitia
+  const { chairW: cw, chairD: cd } = P;
+  const spots = [0, 1].map(i => nCell === 1
+    ? { x: W / 2 - 1 - cd / 2, z: zRow + cw / 2 + i * (cw + gap), ry: -Math.PI / 2 } // deret kanan, menghadap ke tengah
+    : { x: (i ? 1 : -1) * (cw / 2 + gap), z: zRow + rs.z + gap + cd / 2, ry: 0 });
+  spots.forEach(s => { const c = buildChair(); c.position.set(s.x, 0, s.z); c.rotation.y = s.ry; isi.add(c); });
+
+  // stopkontak 2 A
+  const sock = new THREE.Group();
+  sock.add(mesh(new RoundedBoxGeometry(9, 9, 4, 2, 1), M.hdpe, 0, 4.7, 0));
+  const ls = label('Stopkontak 2 A (posisi belum pasti)', 'lbl lbl-part'); ls.position.set(0, 14, 0); sock.add(ls);
+  sock.position.set(tw / 2 + 8, 0, -D / 2 + 4); isi.add(sock);
+
+  const jalan = nCell === 1 ? (W / 2 - 1 - cd) - (-W / 2 + 2 + rs.x) : 0;
+  const b = measure(isi);
+  const lewat = Math.max(0, -W / 2 - b.min.x, b.max.x - W / 2, -D / 2 - b.min.z, b.max.z - D / 2);
+  const bebas = W * D - tw * td - rs.x * rs.z - 2 * cw * cd;
+  Object.assign(groupsForSummary, { row, station, table, buckets: under });
+  boothInfo = { nCell, W, D, jalan, lewat, bebas, isi: b, cell: measure(row), spots };
+}
+function boothPeople() {
+  const g = new THREE.Group();
+  const { D, spots, nCell, cell } = boothInfo;
+  const seat = buildSeated(nCell === 1 ? 'Operator timbang' : 'Penjaga booth'); seat.position.set(spots[0].x, 0, spots[0].z); seat.rotation.y = spots[0].ry; g.add(seat);
+  if (nCell === 1) {
+    const t = buildHuman('Penjaga booth'); t.position.set(cell.max.x + boothInfo.jalan / 2, 0, 18); g.add(t);
+  }
+  const v = buildHuman('Pengunjung'); v.position.set(nCell === 1 ? -78 : -95, 0, D / 2 + 40); g.add(v);
+  return g;
+}
+function drawBoothDims() {
+  dimGroup = new THREE.Group();
+  const { W, D, jalan, lewat, isi, cell, nCell } = boothInfo;
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const x1 = W / 2, z1 = D / 2, y = 0.8, off = 14;
+  const edge = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([
+    V(-x1, y, -z1), V(x1, y, -z1), V(x1, y, -z1), V(x1, y, z1), V(x1, y, z1), V(-x1, y, z1), V(-x1, y, z1), V(-x1, y, -z1)]),
+  new THREE.LineBasicMaterial({ color: 0x2358a4 }));
+  dimGroup.add(edge);
+  const zf = z1 + lewat + off;
+  dimGroup.add(dimLine(V(-x1, y, zf), V(x1, y, zf), `Booth ${fmt(W)} cm`));
+  dimGroup.add(dimLine(V(x1 + off, y, -z1), V(x1 + off, y, z1), `Booth ${fmt(D)} cm`));
+  if (nCell === 1) dimGroup.add(dimLine(V(cell.max.x, y, z1 - 8), V(cell.max.x + jalan, y, z1 - 8), `Ruang berdiri ${fmt(jalan)} cm`, 0xb5651d));
+  if (lewat > 0.5) dimGroup.add(dimLine(V(x1 - 12, y, z1), V(x1 - 12, y, isi.max.z), `Lewat ${fmt(lewat)} cm`, 0xb33a2a, 'lbl lbl-over'));
+  scene.add(dimGroup);
+}
+function boothSummary() {
+  const { nCell, W, D, jalan, lewat, bebas, cell } = boothInfo;
+  const rows = [];
+  const add = (k, v, note = '') => rows.push(`<tr><td>${k}</td><td>${v}${note ? `<div class="note">${note}</div>` : ''}</td></tr>`);
+  add('<b>Booth</b>', `<b>${fmt(W)} × ${fmt(D)} cm</b>`, 'ketentuan panitia 12 Des');
+  add('Muat?', lewat > 0.5 ? `<span class="warn">Tidak, lewat ${fmt(lewat)} cm</span>` : '<b>Ya</b>', lewat > 0.5 ? 'kursi keluar dari batas depan booth' : 'meja, sel, dan 2 kursi ada di dalam batas');
+  add('Ruang berdiri', nCell === 1 ? `lebar ${fmt(jalan)} cm` : '<span class="warn">tidak ada</span>', `lantai kosong ${fmt2(Math.max(bebas, 0) / 10000)} dari ${fmt2(W * D / 10000)} m²`);
+  add(nCell === 1 ? '1 sel' : `${nCell} sel`, dimsText(size(cell)), `± ${fmt((1.8 + P.workL * 1.03 + 1.5) * nCell)} kg kalau terisi ${fmt(P.workL)} L per sel`);
+  add('Meja panitia', `${fmt(P.btW)} × ${fmt(P.btD)} × ${fmt(P.btH)} cm`, 'laptop, timbang, panel tombol, Raspberry Pi');
+  const w = nCell * 300;
+  add('Listrik', `batas ± ${LISTRIK_W} W`, `${nCell} pemanas menyala = ${w} W${w > LISTRIK_W ? ' <span class="warn">melebihi batas</span>' : `, sisa ${LISTRIK_W - w} W. Saran: pemanas tidak dinyalakan di booth`}`);
+  document.getElementById('summary-title').textContent = 'Booth hackathon';
+  document.getElementById('summary-body').innerHTML = rows.join('');
+}
+
 // ---------------------------------------------------------------- garis ukur
 function dimLine(a, b, text, color = 0x1b6f5a, cls = 'lbl lbl-dim') {
   const g = new THREE.Group();
@@ -563,6 +732,7 @@ function boxOutline(b, color, text) {
 }
 
 const fmt = n => n.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+const fmt2 = n => n.toLocaleString('id-ID', { maximumFractionDigits: 2 });
 const dimsText = v => `${fmt(v.x)} × ${fmt(v.z)} × ${fmt(v.y)} cm`;
 
 function drawDims(total) {
@@ -600,17 +770,21 @@ function rebuild() {
   Object.keys(groupsForSummary).forEach(k => delete groupsForSummary[k]);
   root = new THREE.Group();
   scene.add(root);
-  ({ depan: layoutDepan, samping: layoutSamping, transport: layoutTransport })[STATE.layout](root);
+  boothInfo = null;
+  ({ booth1: r => layoutBooth(r, 1), booth3: r => layoutBooth(r, 3), depan: layoutDepan, samping: layoutSamping, transport: layoutTransport })[STATE.layout](root);
 
   const total = measure(root);
-  if (STATE.dims) drawDims(total);
-  if (STATE.human) {
+  if (STATE.dims) { if (boothInfo) drawBoothDims(); else drawDims(total); }
+  if (STATE.human && boothInfo) {
+    human = boothPeople();
+    scene.add(human);
+  } else if (STATE.human) {
     human = buildHuman();
     human.position.set(total.max.x + 70, 0, (total.min.z + total.max.z) / 2);
     scene.add(human);
   }
   applyLabelVisibility();
-  updateSummary(total);
+  if (boothInfo) boothSummary(); else updateSummary(total);
 }
 
 function applyLabelVisibility() {
@@ -650,6 +824,7 @@ function updateSummary(total) {
   if (groupsForSummary.station) add('Stasiun timbang', dimsText(size(measure(groupsForSummary.station))), 'platform + 1 ember di atasnya + panel tombol');
   if (groupsForSummary.buckets) add(groupsForSummary.buckets.name, dimsText(size(measure(groupsForSummary.buckets))));
   if (groupsForSummary.table) add('Meja demo (acuan)', `${fmt(P.tableW)} × ${fmt(P.tableD)} × ${fmt(P.tableH)} cm`);
+  document.getElementById('summary-title').textContent = 'Ukuran total';
   document.getElementById('summary-body').innerHTML = rows.join('');
 }
 
@@ -660,7 +835,7 @@ function buildPanel() {
   PARAMS.forEach(p => {
     if (p.sec) {
       sec = document.createElement('details');
-      sec.open = p.sec.startsWith('Drum');
+      sec.open = p.sec.startsWith('Booth');
       sec.innerHTML = `<summary>${p.sec}</summary>`;
       host.appendChild(sec);
       return;
@@ -714,7 +889,7 @@ document.getElementById('shot').addEventListener('click', () => {
 
 const VIEW_DIRS = {
   iso: [0.75, 0.62, 1], depan: [0, 0, 1], belakang: [0, 0, -1],
-  samping: [1, 0, 0], kiri: [-1, 0, 0], atas: [0.0001, 1, 0.0001],
+  samping: [1, 0, 0], kiri: [-1, 0, 0], atas: [0, 1, 0.0001],
 };
 const FOV_TAN = Math.tan(THREE.MathUtils.degToRad(perspCam.fov / 2));
 function frame(view) {
@@ -725,7 +900,7 @@ function frame(view) {
   // view 'fit' = pas layar dengan arah pandang sekarang
   const d = view === 'fit'
     ? camera.position.clone().sub(controls.target).normalize()
-    : new THREE.Vector3(...VIEW_DIRS[view]).normalize();
+    : new THREE.Vector3(...(view === 'iso' && boothInfo ? [0.3, 0.5, 1] : VIEW_DIRS[view])).normalize();
   const dist = (r / FOV_TAN) * 1.05;
   camera.position.copy(c).addScaledVector(d, dist);
   controls.target.copy(c);
@@ -765,7 +940,7 @@ function resize() {
   labelRenderer.setSize(w, h);
   perspCam.aspect = w / h;
   if (camera.isOrthographicCamera) setOrthoFrustum(orthoCam.top / FOV_TAN);
-  const shift = w > 900 ? Math.min(200, w * 0.14) : 0;
+  const shift = w > 900 && !document.body.classList.contains('bersih') ? Math.min(200, w * 0.14) : 0;
   [perspCam, orthoCam].forEach(cam => {
     if (shift) cam.setViewOffset(w, h, shift, 0, w, h); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
@@ -794,10 +969,19 @@ window.addEventListener('keydown', e => {
   if (e.key === 'o' || e.key === 'O') { const cb = document.querySelector('[data-toggle=ortho]'); cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); }
 });
 
+// Tautan langsung, mis. #layout=booth3&view=atas&bersih=1 (bersih = tanpa panel, untuk gambar)
+const hash = new URLSearchParams(location.hash.slice(1));
+const layoutBtn = document.querySelector(`[data-layout="${hash.get('layout')}"]`);
+if (layoutBtn) {
+  STATE.layout = layoutBtn.dataset.layout;
+  document.querySelectorAll('[data-layout]').forEach(x => x.classList.toggle('on', x === layoutBtn));
+}
+if (hash.get('bersih')) document.body.classList.add('bersih');
+
 buildPanel();
 resize();
 rebuild();
-frame('iso');
+frame(VIEW_DIRS[hash.get('view')] ? hash.get('view') : 'iso');
 renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);

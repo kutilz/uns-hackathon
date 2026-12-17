@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratinjau booth DIGESTRA</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="dasar.css">
+<style>
+  body { background: #D9E0EA; height: auto; }
+  main { max-width: 1500px; margin: 0 auto; padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 22px; align-items: start; }
+  h2 { font-size: 17px; font-weight: 800; margin-bottom: 9px; }
+  .kiri { display: grid; gap: 22px; }
+  .bingkai { position: relative; overflow: hidden; border-radius: 14px; border: 8px solid #14213A; background: #14213A; width: 100%; }
+  .bingkai iframe { border: 0; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #EEF2F7; }
+  .hp { position: sticky; top: 22px; }
+  .lcd { width: 100%; border-radius: 14px; display: block; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .hp { position: static; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kiri">
+    <section><h2>Laptop</h2><div class="bingkai" data-w="1366" data-h="768"><iframe src="/laptop" title="Laptop"></iframe></div></section>
+    <section><h2>iPad</h2><div class="bingkai" data-w="1180" data-h="820"><iframe src="/ipad" title="iPad"></iframe></div></section>
+    <section><h2>LCD alat (gambar diam, dari simulator firmware)</h2><img class="lcd" src="img/lcd.png" alt="Dua belas tampilan LCD alat"></section>
+  </div>
+  <section class="hp"><h2>Panel HP (bisa dipencet)</h2><div class="bingkai" data-w="390" data-h="844"><iframe src="/hp" title="Panel HP"></iframe></div></section>
+</main>
+<script>
+  function pas() {
+    for (const b of document.querySelectorAll('.bingkai')) {
+      const w = +b.dataset.w, h = +b.dataset.h, s = b.clientWidth / w, f = b.firstElementChild;
+      f.style.cssText = `width:${w}px;height:${h}px;transform:scale(${s})`;
+      b.style.height = h * s + 16 + 'px';
+    }
+  }
+  addEventListener('resize', pas); pas();
+</script>
+</body>
+</html>

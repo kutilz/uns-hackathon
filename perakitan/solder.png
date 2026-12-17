@@ -1,0 +1,555 @@
+<h1 id="pinout-untuk-menyolder-esp32-digestra">Pinout untuk menyolder
+(ESP32 DIGESTRA)</h1>
+<p>Dibuat 15 Des 2026 dari <code>firmware/include/pins.h</code>.
+<strong>File acuannya tetap <code>pins.h</code>.</strong> Pin di sini
+masih usulan dan belum dicocokkan ke rangkaian. Kalau saat menyolder ada
+pin yang dipindah, ubah <code>pins.h</code>, build ulang
+(<code>pio run</code>), lalu perbarui file ini.</p>
+<p>Papan yang dibuat: <strong>3 kontroler sel</strong> (Sel A, B, C,
+rangkaiannya sama persis) dan <strong>1 stasiun timbang</strong>.</p>
+<p>Papan ESP32 yang dipakai: <strong>ESP-WROOM-32 Development Board
+versi 38 pin</strong> (modul ESP32-WROOM-32D, USB CP2102, regulator
+AMS1117). Tulisan pin di papannya berawalan <strong>G</strong> (G4, G25,
+G34), dan pin 5 V ditulis <strong>V5</strong>, bukan VIN. Gambar acuan:
+<code>robotic-arm/schematics/components/ESP32-38p.jpeg</code>. Target
+firmware <code>esp32doit-devkit-v1</code> tetap cocok untuk papan ini
+(sama-sama WROOM-32), jadi tidak perlu diubah.</p>
+<h2 id="sebelum-mulai">0. Sebelum mulai</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>ESP32 jangan disolder
+langsung ke PCB.</strong> Solder 2 baris <strong>header female 19
+pin</strong> lalu tancapkan ESP32, supaya bisa dicabut untuk flash atau
+diganti kalau rusak. Papan 38 pin ini lebar, jadi ukur dulu jarak
+antarbaris kakinya di PCB lubang sebelum menyolder header.</label></li>
+<li><label><input type="checkbox" /><strong>Setel LM2596 ke 5,0 V pakai
+multimeter dulu</strong>, sebelum keluarannya disambung ke apa pun.
+Bawaan pabrik bisa 12 V atau lebih, dan itu langsung merusak
+ESP32.</label></li>
+<li><label><input type="checkbox" />Buat 3 jalur di PCB lubang:
+<strong>GND</strong> (satu jalur untuk semua), <strong>3V3</strong>, dan
+<strong>5 V</strong>. GND adaptor 12 V, GND LM2596, GND ESP32, GND
+D4184, dan GND semua sensor harus nyambung.</label></li>
+</ul>
+<h2 id="letak-pin-di-papan">1. Letak pin di papan</h2>
+<p>Posisi: <strong>antena di atas, colokan USB di bawah, sisi komponen
+(modul logam) menghadap kita.</strong> Nomor kaki dihitung dari atas (1
+= paling atas).</p>
+<pre><code>                     ┌──── antena ────┐
+          3V3   1 ●  │                │  ● 1   GND
+           EN   2 ○  │                │  ○ 2   G23
+           SP   3 ○  │    ESP32-      │  ● 3   G22  I2C SCL  (sel + timbang)
+           SN   4 ○  │    WROOM-32D   │  ○ 4   TXD
+ S:pH     G34   5 ●  │                │  ○ 5   RXD
+          G35   6 ○  │                │  ● 6   G21  I2C SDA  (sel + timbang)
+ T:Karbo  G32   7 ●  │                │  ○ 7   GND
+ T:Prot   G33   8 ●  │                │  ○ 8   G19
+ S:Motor  G25   9 ●  │                │  ○ 9   G18
+ T:Sayur  G26  10 ●  │                │  ○ 10  G5
+Aduk/Buah G27  11 ●  │                │  ● 11  G17  T:HX711 SCK
+ T:Non-p  G14  12 ●  │                │  ● 12  G16  T:HX711 DT
+          G12  13 ○  │                │  ● 13  G4   S:DS18B20
+          GND  14 ●  │                │  ○ 14  G0
+ T:Tare   G13  15 ●  │                │  ○ 15  G2   (LED onboard, kalau ada)
+          SD2  16 ○  │                │  ○ 16  G15
+          SD3  17 ○  │                │  ○ 17  SD1
+          CMD  18 ○  │   RST   BOOT   │  ○ 18  SD0
+           V5  19 ●  └───── USB ──────┘  ○ 19  CLK
+
+  ● = dipakai   ○ = biarkan kosong   S: = papan sel   T: = stasiun timbang
+  G27 = tombol Aduk di papan sel, tombol Buah di stasiun timbang</code></pre>
+<p>Ada 3 pin GND: kiri kaki 14, kanan kaki 1, dan kanan kaki 7.
+Ketiganya sama, pakai yang paling dekat.</p>
+<h2 id="peta-pin-per-papan">2. Peta pin per papan</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tulisan di papan</th>
+<th>Letak</th>
+<th>GPIO</th>
+<th>Kontroler sel (A/B/C)</th>
+<th>Stasiun timbang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V5</strong></td>
+<td>kiri 19</td>
+<td>–</td>
+<td>5 V dari LM2596</td>
+<td>5 V dari LM2596 (atau dari USB saja)</td>
+</tr>
+<tr>
+<td><strong>3V3</strong></td>
+<td>kiri 1</td>
+<td>–</td>
+<td>jalur 3V3: DS18B20, BMP280, pull-up 4,7k</td>
+<td>jalur 3V3: HX711, OLED, RTC</td>
+</tr>
+<tr>
+<td><strong>GND</strong></td>
+<td>kiri 14 / kanan 1 / kanan 7</td>
+<td>–</td>
+<td>jalur GND</td>
+<td>jalur GND</td>
+</tr>
+<tr>
+<td>G34</td>
+<td>kiri 5</td>
+<td>34</td>
+<td>pH: titik tengah pembagi tegangan</td>
+<td>–</td>
+</tr>
+<tr>
+<td>G32</td>
+<td>kiri 7</td>
+<td>32</td>
+<td>–</td>
+<td>tombol 1 Karbohidrat</td>
+</tr>
+<tr>
+<td>G33</td>
+<td>kiri 8</td>
+<td>33</td>
+<td>–</td>
+<td>tombol 2 Protein</td>
+</tr>
+<tr>
+<td>G25</td>
+<td>kiri 9</td>
+<td>25</td>
+<td>D4184 PWM/SIG (motor aduk)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>G26</td>
+<td>kiri 10</td>
+<td>26</td>
+<td>–</td>
+<td>tombol 3 Sayur</td>
+</tr>
+<tr>
+<td>G27</td>
+<td>kiri 11</td>
+<td>27</td>
+<td>tombol aduk manual (opsional)</td>
+<td>tombol 4 Buah</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>kiri 12</td>
+<td>14</td>
+<td>–</td>
+<td>tombol 5 Non-pangan</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>kiri 15</td>
+<td>13</td>
+<td>–</td>
+<td>tombol TARE (opsional)</td>
+</tr>
+<tr>
+<td>G22</td>
+<td>kanan 3</td>
+<td>22</td>
+<td>I2C SCL: BMP280</td>
+<td>I2C SCL: OLED + RTC</td>
+</tr>
+<tr>
+<td>G21</td>
+<td>kanan 6</td>
+<td>21</td>
+<td>I2C SDA: BMP280</td>
+<td>I2C SDA: OLED + RTC</td>
+</tr>
+<tr>
+<td>G17</td>
+<td>kanan 11</td>
+<td>17</td>
+<td>–</td>
+<td>HX711 SCK</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>kanan 12</td>
+<td>16</td>
+<td>–</td>
+<td>HX711 DT</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>kanan 13</td>
+<td>4</td>
+<td>DS18B20 data (kuning)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>kanan 15</td>
+<td>2</td>
+<td>tidak disolder (lampu status MQTT)</td>
+<td>tidak disolder (lampu status MQTT)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>G27 dipakai dua kali, dan itu disengaja.</strong> Di papan
+sel ia jadi tombol aduk, di stasiun timbang jadi tombol Buah. Papannya
+berbeda, jadi tidak bentrok. Jangan “dibetulkan”.</p>
+<p><strong>G2:</strong> firmware mengedipkan G2 sebagai tanda MQTT
+(nyala = tersambung). Kalau papan ini tidak punya LED biru onboard,
+status cukup dilihat di Serial. Mau lampu? Pasang LED + resistor 330 Ω
+dari G2 ke GND.</p>
+<p>Pin yang <strong>jangan</strong> dipakai kalau ada tambahan: -
+<strong>SD2, SD3, CMD, SD0, SD1, CLK</strong> (GPIO6–11): tersambung ke
+flash. Disolder sedikit saja, ESP32 tidak mau jalan. - <strong>G0, G2,
+G5, G12, G15</strong>: pin strapping, bisa bikin gagal boot atau gagal
+flash. - <strong>TXD, RXD</strong>: jalur USB-Serial, dipakai untuk
+flash dan monitor. - <strong>SP, SN, G34, G35</strong>: hanya masukan,
+tanpa pull-up, jadi tidak bisa untuk tombol. - Sensor analog hanya di
+G32–G39 (ADC1). ADC2 (G4, G13, G14, G25–G27, dll.) mati saat WiFi
+menyala.</p>
+<h2 id="daya-sama-untuk-semua-papan-sel">3. Daya (sama untuk semua papan
+sel)</h2>
+<pre><code>Adaptor 12 V (+) ──┬──&gt; LM2596 IN+ ──&gt; LM2596 OUT+ (5,0 V) ──┬──&gt; ESP32 V5 (kiri 19)
+                   │                                         └──&gt; PH-4502C V+
+                   └──&gt; D4184 VIN+
+Adaptor 12 V (−) ────&gt; jalur GND (LM2596 IN− &amp; OUT−, ESP32 GND, D4184 VIN−, semua sensor)
+
+ESP32 3V3 (kiri 1) ──&gt; jalur 3V3 (DS18B20, BMP280, resistor pull-up 4,7k)</code></pre>
+<ul>
+<li>Stasiun timbang tidak punya motor, jadi boleh langsung dari USB (5
+V) tanpa adaptor 12 V.</li>
+<li>Colok USB laptop saat 12 V juga tersambung umumnya aman,
+<strong>asal LM2596 sudah 5,0 V</strong>.</li>
+<li><strong>3V3 adalah keluaran</strong> regulator AMS1117 di papan.
+Jangan memasukkan 5 V ke pin 3V3.</li>
+</ul>
+<h2 id="kontroler-sel-buat-3-papan-yang-sama">4. Kontroler sel (buat 3
+papan yang sama)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Kaki modul</th>
+<th>Disolder ke</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PH-4502C</td>
+<td>V+</td>
+<td>jalur 5 V</td>
+<td>modul ini butuh 5 V</td>
+</tr>
+<tr>
+<td>PH-4502C</td>
+<td>G</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>PH-4502C</td>
+<td><strong>Po</strong></td>
+<td><strong>pembagi tegangan → G34</strong> (kiri 5)</td>
+<td>lihat gambar di bawah. <strong>Wajib</strong>, Po bisa &gt; 3,3
+V</td>
+</tr>
+<tr>
+<td>PH-4502C</td>
+<td>Do, To</td>
+<td>tidak disambung</td>
+<td></td>
+</tr>
+<tr>
+<td>DS18B20</td>
+<td>merah</td>
+<td>3V3</td>
+<td>warna kabel bisa beda per pabrik, cek datasheet/label</td>
+</tr>
+<tr>
+<td>DS18B20</td>
+<td>hitam</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>DS18B20</td>
+<td>kuning (data)</td>
+<td>G4 (kanan 13)</td>
+<td><strong>plus resistor 4,7k dari G4 ke 3V3</strong>, disolder di
+PCB</td>
+</tr>
+<tr>
+<td>BMP280 (GY-BMP280)</td>
+<td>VCC</td>
+<td>3V3</td>
+<td>modul 3,3 V, jangan ke 5 V</td>
+</tr>
+<tr>
+<td>BMP280</td>
+<td>GND</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>BMP280</td>
+<td>SDA</td>
+<td>G21 (kanan 6)</td>
+<td></td>
+</tr>
+<tr>
+<td>BMP280</td>
+<td>SCL</td>
+<td>G22 (kanan 3)</td>
+<td></td>
+</tr>
+<tr>
+<td>BMP280</td>
+<td>CSB, SDO</td>
+<td>tidak disambung</td>
+<td>firmware mencoba alamat 0x76 dan 0x77 sendiri</td>
+</tr>
+<tr>
+<td>D4184</td>
+<td>VIN+ / VIN−</td>
+<td>12 V / GND</td>
+<td></td>
+</tr>
+<tr>
+<td>D4184</td>
+<td>OUT+ / OUT−</td>
+<td>motor DC 12 V</td>
+<td></td>
+</tr>
+<tr>
+<td>D4184</td>
+<td>PWM (SIG/TRIG)</td>
+<td>G25 (kiri 9)</td>
+<td></td>
+</tr>
+<tr>
+<td>D4184</td>
+<td>GND (di sebelah PWM)</td>
+<td>GND ESP32</td>
+<td>tanpa GND bersama motor tidak mau jalan</td>
+</tr>
+<tr>
+<td>Tombol aduk (opsional)</td>
+<td>kaki 1 / kaki 2</td>
+<td>G27 (kiri 11) / GND</td>
+<td>tanpa resistor, firmware pakai pull-up internal</td>
+</tr>
+<tr>
+<td>Pemanas akuarium</td>
+<td>–</td>
+<td><strong>tidak disambung ke ESP32</strong></td>
+<td>termostat bawaannya bekerja sendiri</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pembagi-tegangan-ph-jangan-terbalik">Pembagi tegangan pH (jangan
+terbalik)</h3>
+<pre><code>PH-4502C Po ──[ 10k ]──●──[ 20k ]── GND
+                       │
+                       └──&gt; G34 (kiri 5)</code></pre>
+<p>Resistor <strong>10k di sisi Po</strong>, <strong>20k di sisi
+GND</strong>. Hasilnya 2/3 Po, jadi 5 V menjadi 3,3 V. Kalau tertukar
+(20k di atas), tegangan di G34 cuma 1/3 Po. GPIO tetap aman, tapi
+resolusi pH berkurang. Rasionya tidak perlu presisi karena kalibrasi
+dilakukan pada tegangan di pin.</p>
+<h3 id="motor-dan-d4184">Motor dan D4184</h3>
+<ul>
+<li><strong>Cek apakah modul D4184 punya dioda flyback.</strong> Kalau
+tidak ada, pasang dioda (1N5819 atau 1N4007) <strong>paralel
+terbalik</strong> di terminal motor: garis/katoda ke OUT+, anoda ke
+OUT−.</li>
+<li>Kabel motor dijauhkan dari kabel sensor. Kalau ESP32 restart saat
+motor nyala, tambah kapasitor 470 µF di input LM2596.</li>
+</ul>
+<h2 id="stasiun-timbang-1-papan">5. Stasiun timbang (1 papan)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Kaki modul</th>
+<th>Disolder ke</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load cell 60 kg</td>
+<td>merah</td>
+<td>HX711 E+</td>
+<td></td>
+</tr>
+<tr>
+<td>Load cell</td>
+<td>hitam</td>
+<td>HX711 E−</td>
+<td></td>
+</tr>
+<tr>
+<td>Load cell</td>
+<td>putih</td>
+<td>HX711 A−</td>
+<td>kalau berat jadi negatif saat diberi beban, tukar putih dan
+hijau</td>
+</tr>
+<tr>
+<td>Load cell</td>
+<td>hijau</td>
+<td>HX711 A+</td>
+<td></td>
+</tr>
+<tr>
+<td>HX711</td>
+<td>VCC</td>
+<td>3V3</td>
+<td>papan dengan VCC dan VDD terpisah: VCC ke 5 V, VDD ke 3V3</td>
+</tr>
+<tr>
+<td>HX711</td>
+<td>GND</td>
+<td>GND</td>
+<td></td>
+</tr>
+<tr>
+<td>HX711</td>
+<td>DT (DOUT)</td>
+<td>G16 (kanan 12)</td>
+<td></td>
+</tr>
+<tr>
+<td>HX711</td>
+<td>SCK (CLK)</td>
+<td>G17 (kanan 11)</td>
+<td></td>
+</tr>
+<tr>
+<td>OLED 0,96”</td>
+<td>VCC / GND</td>
+<td>3V3 / GND</td>
+<td>alamat 0x3C</td>
+</tr>
+<tr>
+<td>OLED</td>
+<td>SDA / SCL</td>
+<td>G21 / G22 (kanan 6 / kanan 3)</td>
+<td></td>
+</tr>
+<tr>
+<td>RTC DS3231</td>
+<td>VCC / GND</td>
+<td>3V3 / GND</td>
+<td>pasang baterai CR2032</td>
+</tr>
+<tr>
+<td>RTC DS3231</td>
+<td>SDA / SCL</td>
+<td>G21 / G22 (kanan 6 / kanan 3)</td>
+<td>SQW dan 32K tidak disambung</td>
+</tr>
+<tr>
+<td>Tombol 1 Karbohidrat</td>
+<td>kaki 1 / kaki 2</td>
+<td>G32 (kiri 7) / GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Tombol 2 Protein</td>
+<td>kaki 1 / kaki 2</td>
+<td>G33 (kiri 8) / GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Tombol 3 Sayur</td>
+<td>kaki 1 / kaki 2</td>
+<td>G26 (kiri 10) / GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Tombol 4 Buah</td>
+<td>kaki 1 / kaki 2</td>
+<td>G27 (kiri 11) / GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Tombol 5 Non-pangan</td>
+<td>kaki 1 / kaki 2</td>
+<td>G14 (kiri 12) / GND</td>
+<td></td>
+</tr>
+<tr>
+<td>Tombol TARE (opsional)</td>
+<td>kaki 1 / kaki 2</td>
+<td>G13 (kiri 15) / GND</td>
+<td>tare juga bisa lewat Serial</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Semua tombol ada di <strong>sisi kiri</strong> papan (kiri 7–12 dan
+15), jadi kabel tombol bisa dikumpulkan di satu sisi.</li>
+<li><strong>I2C dipakai bersama.</strong> OLED dan RTC disambung paralel
+ke G21 (SDA) dan G22 (SCL). Modulnya sudah punya resistor pull-up, jadi
+<strong>tidak perlu menambah resistor</strong>.</li>
+<li><strong>Semua tombol tanpa resistor.</strong> Satu kaki ke GPIO,
+kaki lain ke jalur GND (firmware memakai <code>INPUT_PULLUP</code>,
+tombol aktif saat ditekan = LOW). Tombol 4 kaki: pakai dua kaki yang
+<strong>diagonal</strong>, supaya pasti melewati saklarnya.</li>
+<li>Tempel label kategori di tiap tombol sesuai urutan di tabel.</li>
+<li><strong>Cek modul RTC.</strong> Banyak modul DS3231 (ZS-042) punya
+rangkaian pengisi baterai untuk LIR2032. Dengan CR2032 dan catu 3V3
+risikonya kecil, tapi kalau baterai menggembung, lepas dioda/resistor
+pengisinya.</li>
+</ul>
+<h2 id="setelah-menyolder-sebelum-dinyalakan">6. Setelah menyolder,
+sebelum dinyalakan</h2>
+<ol type="1">
+<li><strong>ESP32 dicabut dulu dari header.</strong></li>
+<li>Multimeter mode bunyi (continuity):
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>3V3 ke GND tidak boleh
+bunyi.</strong> 5 V ke GND dan 12 V ke GND juga tidak boleh
+bunyi.</label></li>
+<li><label><input type="checkbox" />Tiap sinyal di tabel nyambung dari
+header ESP32 ke kaki modulnya.</label></li>
+<li><label><input type="checkbox" />Tidak ada dua pin header yang
+tersambung (jembatan timah).</label></li>
+</ul></li>
+<li>Nyalakan adaptor tanpa ESP32. Ukur: <strong>lubang header V5 (kiri
+19) = 5,0 V</strong>, PH-4502C V+ = 5,0 V.</li>
+<li>Matikan, pasang ESP32 (<strong>antena ke arah yang sama dengan saat
+menyolder</strong>, kalau terbalik V5 kena pin lain), nyalakan. Flash
+firmware sesuai papan (<code>sel_a</code>, <code>sel_b</code>,
+<code>sel_c</code>, <code>timbang</code>), buka monitor Serial, ketik
+<strong><code>diag</code></strong>. Semua sensor harus terbaca.</li>
+<li>Papan sel: <code>diag</code> menampilkan mV di pin pH. Kalau
+<strong>lebih dari 3.000 mV</strong>, pembagi tegangan belum terpasang
+atau salah. Cabut segera.</li>
+<li>Kalau ada yang tidak terbaca, lihat tabel “Kalau bermasalah” di
+<code>firmware/README.md</code> bagian 9.</li>
+</ol>
+<p>Langkah flash, setelan WiFi, dan kalibrasi:
+<code>firmware/README.md</code> bagian 2, 4, dan 5.</p>

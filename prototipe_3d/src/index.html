@@ -41,6 +41,9 @@
   .lbl-part { background:rgba(255,255,255,.85); color:#3a464b; border:1px solid #dde1dc; }
   .lbl-name { background:#1f2a2e; color:#fff; font-weight:600; font-size:12px; }
   .lbl-dim { background:var(--accent); color:#fff; font-weight:700; font-size:13px; padding:2px 7px; }
+  .lbl-over { background:#b33a2a; color:#fff; font-weight:700; font-size:13px; padding:2px 7px; }
+  body.bersih #app { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  body.bersih :is(#side, #summary, #views, #legend) { display:none; }
   .lbl-box { background:rgba(255,255,255,.9); color:#3a464b; border:1px dashed #9aa5a0; font-size:10.5px; transform:translate(50%, -50%); }
   .foot { color:var(--mute); font-size:11px; margin-top:14px; }
   .nav { font-size:12px; color:var(--mute); display:grid; gap:2px; }
@@ -53,11 +56,13 @@
 <div id="app">
   <aside id="side">
     <h1>DIGESTRA: prototipe hackathon</h1>
-    <p class="sub">3 sel uji 30 L + stasiun timbang + meja demo. Satuan cm. Ubah angka di bawah, total ukuran dihitung ulang otomatis.</p>
+    <p class="sub">Booth 1,5 × 1,5 m, sel uji 30 L, dan stasiun timbang. Satuan cm. Ubah angka di bawah, total ukuran dihitung ulang otomatis.</p>
 
     <h2>Tata letak</h2>
     <div class="btns">
-      <button data-layout="depan" class="on">Sel di depan meja</button>
+      <button data-layout="booth1" class="on">Booth, 1 sel</button>
+      <button data-layout="booth3">Booth, 3 sel</button>
+      <button data-layout="depan">Sel di depan meja</button>
       <button data-layout="samping">Sel di samping meja</button>
       <button data-layout="transport">Dikemas (angkut)</button>
     </div>
@@ -68,6 +73,7 @@
     <label class="tog"><input type="checkbox" data-toggle="dims"> Garis ukur dan kotak zona</label>
     <label class="tog"><input type="checkbox" data-toggle="labels"> Label komponen</label>
     <label class="tog"><input type="checkbox" data-toggle="human"> Orang 170 cm (pembanding)</label>
+    <label class="tog"><input type="checkbox" data-toggle="wall"> Dinding belakang dan poster (booth)</label>
     <label class="tog"><input type="checkbox" data-toggle="ortho"> Ortografis (tanpa perspektif, seperti gambar teknik)</label>
 
     <h2>Navigasi kamera</h2>
@@ -85,10 +91,10 @@
     <div id="params"></div>
     <div class="btns" style="margin-top:8px"><button id="reset">Kembalikan angka awal</button></div>
 
-    <p class="foot">Warna label sumber angka: <span class="tag lst">hijau = listing/RAB</span>, <span class="tag est">oranye = estimasi, perlu diukur</span>, <span class="tag set">abu = bebas diatur</span>. Komponen mengikuti RAB Lembar 5. Tangki 1.000 L dan drum 220 L tidak dimodelkan (ditunda).</p>
+    <p class="foot">Warna label sumber angka: <span class="tag lst">hijau = panitia/listing/RAB</span>, <span class="tag est">oranye = estimasi, perlu diukur</span>, <span class="tag set">abu = bebas diatur</span>. Komponen mengikuti RAB Lembar 5. Tangki 1.000 L dan drum 220 L tidak dimodelkan (ditunda).</p>
   </aside>
   <main id="viewport">
-    <div id="summary"><h3>Ukuran total</h3><table id="summary-body"></table></div>
+    <div id="summary"><h3 id="summary-title">Ukuran total</h3><table id="summary-body"></table></div>
     <div id="views">
       <button data-view="iso">Iso</button>
       <button data-view="depan">Depan</button>

@@ -57,7 +57,7 @@ Batu timbang 5 kg, buffer pH, dan gelas ukur 1.000 ml sudah ada di RAB (no. 17â€
 - [ ] **4 kabel micro-USB yang bisa transfer data.** Kabel khusus charge tidak bisa dipakai untuk flash ESP32
 - [ ] Raspberry Pi: microSD + card reader + adaptor Pi. Di RAB Pi tertulis pinjam Rp0, jadi perlengkapan ini tidak ada dananya
 - [ ] Router atau hotspot WiFi untuk jaringan ESP32 ke Pi
-- [ ] **Kabel rol / stop kontak minimal 10 A.** Total bebannya sekitar 1 kW (3 pemanas 300 W + 3 adaptor + Pi + laptop). Siapkan juga untuk di lokasi hackathon
+- [ ] **Kabel rol / stop kontak minimal 10 A.** Total bebannya sekitar 1 kW (3 pemanas 300 W + 3 adaptor + Pi + laptop). **Angka ini untuk di lab.** Di booth hackathon hanya ada 1 stopkontak 2 A (Â±440 W), jadi 3 pemanas tidak bisa menyala bersamaan; lihat `hackathon_2026-12-18/catatan.md`. Kabel rol tetap dibawa untuk jumlah colokan, bukan untuk menambah daya
 
 ## 5. APD
 

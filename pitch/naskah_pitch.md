@@ -1,8 +1,8 @@
 # Naskah pitch DIGESTRA (deck 8 slide, final 18–20 Des 2026)
 
-Untuk `DIGESTRA_PitchDeck_8slide_rev.pptx`. Durasi dasar **5 menit + 5 menit tanya jawab**. Ini
-**prediksi** format (pola UII/DHK di `riset/kajian_2026-12-05/01_`), bukan pengumuman panitia, jadi
-tanyakan durasi pasti saat pembukaan. Versi 3 dan 7 menit ada di bawah.
+Untuk `DIGESTRA_PitchDeck_8slide_rev.pptx`. Durasi **5 menit + 5 menit tanya jawab + 1 menit
+transisi**, dibawakan **1 orang** (ketentuan panitia 12 Des, `hackathon_2026-12-18/catatan.md`). Versi 3
+dan 7 menit di bawah hanya cadangan.
 
 Tanda di naskah:
 - `[ ___ ]` = angka yang **harus** diisi dari data uji Sel A/B/C atau timbang asli. Kalau belum ada,
@@ -14,11 +14,12 @@ Tanda di naskah:
 
 | Peran | Siapa | Bagian |
 |---|---|---|
-| Pembicara 1 (pembuka, masalah, bisnis) | Rasya (keekonomian/validasi pengguna) | Slide 1–3, 7, penutup |
-| Pembicara 2 (solusi, teknis, demo) | Ilyasa atau Nando | Slide 4–6 dan demo |
-| Operator laptop demo | Dauzan (IoT & AI) | Pegang laptop/HP, pindah layar sesuai aba-aba |
+| Pembicara (satu-satunya) | **belum dipilih**; yang hadir hanya Nando, Dauzan, Pixel, Ilyasa | Slide 1–8 dan demo |
+| Operator laptop demo | Dauzan (IoT & AI), **kalau diizinkan panitia** | Pindah layar sesuai aba-aba, tidak bicara |
+| Penjawab soal bisnis dan mitra (TJ) | **belum dipilih** (Rasya tidak hadir) | Slide 7, model bisnis, Perban, The Ask |
 
-Cukup dua suara. Setiap ganti pembicara memakan ±3 detik, jadi jangan lebih dari dua kali ganti.
+Panitia hanya membolehkan 1 orang presentasi. Kalau operator tidak diizinkan, pembicara menekan tombol
+demo sendiri atau memutar rekaman layar demo ±50 detik. Siapkan rekaman itu sebelum berangkat.
 
 ---
 
@@ -39,7 +40,7 @@ Cukup dua suara. Setiap ganti pembicara memakan ±3 detik, jadi jangan lebih dar
 
 ## Naskah per slide
 
-### Slide 1 · Hook (30 dtk, ±60 kata) · Pembicara 1
+### Slide 1 · Hook (30 dtk, ±60 kata)
 
 > Dua puluh satu Februari 2005, di Cimahi. Gunungan sampah setinggi enam puluh meter di TPA
 > Leuwigajah longsor setelah ledakan gas metana.
@@ -52,7 +53,7 @@ Cukup dua suara. Setiap ganti pembicara memakan ±3 detik, jadi jangan lebih dar
 
 **[KLIK]**
 
-### Slide 2 · Masalah hari ini (35 dtk, ±75 kata) · Pembicara 1
+### Slide 2 · Masalah hari ini (35 dtk, ±75 kata)
 
 > Belum. Enam puluh tiga persen TPA kita masih *open dumping*. Di Solo, sekitar dua ratus empat
 > puluh lima ton per hari menumpuk di Putri Cempo, lebih dari separuhnya organik.
@@ -69,7 +70,7 @@ perkiraan.
 
 **[KLIK]**
 
-### Slide 3 · Kenapa cara lama belum cukup (25 dtk, ±60 kata) · Pembicara 1
+### Slide 3 · Kenapa cara lama belum cukup (25 dtk, ±60 kata)
 
 > Sisa pangan matang itu basah, sampai sembilan puluh persen air. Kompos butuh bahan penyerap
 > kering, dan maggot butuh pengolah yang di Cimahi belum ada. Untuk sisa basah,
@@ -79,9 +80,9 @@ perkiraan.
 > SPPG punya satu keunggulan: **menunya sudah direncanakan sehari sebelumnya.** Sisa pangan bisa
 > diprediksi sebelum sisa itu ada.
 
-**[KLIK]** · ganti ke Pembicara 2
+**[KLIK]**
 
-### Slide 4 · Solusi (30 dtk, ±65 kata) · Pembicara 2
+### Slide 4 · Solusi (30 dtk, ±65 kata)
 
 > DIGESTRA menangkap metana itu di tangki tertutup. Kepala SPPG tidak mau ada tangki di dapur karena
 > inspeksi higiene, jadi di SPPG hanya ada **stasiun timbang-pilah**: sisa ditimbang per empat
@@ -96,7 +97,7 @@ Pi. LoRa adalah rancangan untuk drum warga 2027.
 
 **[KLIK]**
 
-### Slide 5 · Otak dan pengaman (35 dtk, ±75 kata) · Pembicara 2
+### Slide 5 · Otak dan pengaman (35 dtk, ±75 kata)
 
 > Otaknya di Raspberry Pi, sepenuhnya offline. Setiap hari AI memprediksi sisa besok dari menu,
 > menghitung takaran isian tiap tangki di bawah batas beban organik, dan memantau tanda asam dari
@@ -114,7 +115,7 @@ dibandingkan dengan apa".
 
 **[KLIK]**
 
-### Slide 6 · Bukti awal + DEMO (75 dtk) · Pembicara 2, operator laptop
+### Slide 6 · Bukti awal + DEMO (75 dtk) · operator laptop kalau diizinkan
 
 **Slide (20 dtk, ±45 kata):**
 
@@ -128,7 +129,7 @@ keyboard jalan (`1` Tangki, `2` Peringatan, `3` Pesan, `4` Timbang, `5` Laporan,
 `8` Pengaman, `Spasi` putar/jeda, `B` mode booth). Kalau pakai APK di HP, ketuk ikon di rail
 (Peringatan → Timbang → Laporan) dan tombol ▶. Cadangan: `dashboard/index.html`.
 
-| Detik | Operator | Pembicara 2 |
+| Detik | Operator (atau pembicara sendiri) | Pembicara |
 |---|---|---|
 | 0–20 | Tekan `2` (Peringatan), lalu `Spasi` untuk putar ulang | "Sel A tanpa AI, Sel B diatur AI, Sel C sengaja diisi berlebih. Garis kuning: peringatan dini dari AI. Garis merah: pH turun di bawah 6,5. Peringatan muncul **[ ___ ] jam** lebih awal daripada alarm pH biasa." |
 | 20–35 | Tekan `4` (Timbang), ketuk sekat nasi lalu lauk | "Di SPPG, petugas cukup menuang dan menekan satu tombol." |
@@ -143,6 +144,10 @@ Kalimat cadangan kalau data Sel C belum menunjukkan asam: *"Sel C belum turun di
 ini memakai data contoh yang formatnya sama dengan log alat kami."* Badge "DATA CONTOH" di layar
 harus tetap terlihat. **Jangan** menyebut data contoh sebagai hasil uji.
 
+Kalau yang ditampilkan **layar booth** (`booth/`, tanpa badge): pembicara wajib mengatakannya begitu layar muncul,
+*"Ini simulasi alur kerjanya, supaya siklus beberapa hari bisa dilihat dalam satu menit."* Aplikasi dan web publik
+tetap memakai badge.
+
 Kalau ada data gas Sel A vs B: tambahkan layar `6` (AI vs tanpa AI): "Dengan isian yang sama, Sel B
 menghasilkan **[ ___ ] liter** gas, Sel A **[ ___ ] liter**." Kalau selisihnya kecil atau terbalik,
 jangan ditampilkan saat pitch. Simpan untuk tanya jawab dan jelaskan apa adanya.
@@ -150,9 +155,9 @@ jangan ditampilkan saat pitch. Simpan untuk tanya jawab dan jelaskan apa adanya.
 Kalau laptop/HP mati: putar `pitch/animasi/DIGESTRA_animasi_v2.mp4` dan bilang "demo langsung ada
 di booth kami".
 
-**[KLIK]** · ganti ke Pembicara 1
+**[KLIK]**
 
-### Slide 7 · Dampak dan model bisnis (40 dtk, ±90 kata) · Pembicara 1
+### Slide 7 · Dampak dan model bisnis (40 dtk, ±90 kata)
 
 > Kalau dihitung energinya saja, nilainya kecil, dan kami tidak menutupinya. Nilai terbesarnya ada
 > di sampah yang tidak lagi ditimbun: targetnya empat belas kilogram per hari per SPPG, lima ton per
@@ -165,7 +170,7 @@ di booth kami".
 
 **[KLIK]**
 
-### Slide 8 · Peta jalan, tim, permintaan, penutup (30 dtk, ±65 kata) · Pembicara 1
+### Slide 8 · Peta jalan, tim, permintaan, penutup (30 dtk, ±65 kata)
 
 > Hari ini kami di TKT tiga. Januari, pengaman lulus uji lab. Februari sampai Maret, pilot tangki di
 > lokasi warga. Mei, empat drum warga dengan AI aktif, TKT lima.
@@ -223,7 +228,11 @@ Tambahan di atas versi 5 menit, urut prioritas:
 
 ## Cek sebelum naik panggung
 
-- [ ] Durasi pitch dan tanya jawab sudah ditanyakan ke panitia
+- [ ] Pembicara tunggal sudah dipilih; aturan operator, laptop, dan siapa yang boleh menjawab TJ sudah ditanyakan
+- [ ] Siap ditanya "apa yang berubah sejak proposal?": panitia menilai dari proposal awal (T0) ke T1, tabelnya di `hackathon_2026-12-18/catatan.md`
+- [ ] Temuan kunjungan Putri Cempo (Sabtu pagi) sudah dipertimbangkan untuk slide 2 atau permintaan di slide 8
+- [ ] Almamater dibawa (dresscode saat final presentation)
+- [ ] Rekaman layar demo ±50 detik ada di laptop
 - [ ] `[ ___ ]` sudah terisi dari data asli, atau kalimat cadangannya sudah dihafal
 - [ ] Aplikasi dibuka sekali sebelum giliran (data termuat, badge label benar: `uji` atau `contoh`)
 - [ ] Mode pesawat / WiFi mati tidak masalah (aplikasi offline)

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alamat booth DIGESTRA</title>
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="dasar.css">
+<style>
+  main { max-width: 980px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  main > p { color: var(--muted); margin: 8px 0 26px; font-size: 17px; line-height: 1.5; max-width: 62ch; }
+  .br { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .br > a { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; text-decoration: none; color: var(--ink); display: block; }
+  .br b { font-size: 21px; font-weight: 800; display: block; }
+  .br code { font: 600 15px Consolas, monospace; color: var(--brand); display: block; margin: 6px 0 14px; overflow-wrap: anywhere; }
+  .br svg { width: 100%; max-width: 220px; height: auto; }
+  select { font: inherit; font-weight: 700; padding: 9px 12px; border-radius: 10px; border: 1px solid #B8C2D0; background: #fff; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Alamat layar booth</h1>
+  <p>HP, iPad, alat, dan laptop ini harus di hotspot yang sama. Pindai QR dengan kamera.</p>
+  <select id="jar" aria-label="Jaringan"></select>
+  <div class="br" id="br"></div>
+</main>
+<script src="qrcode.js"></script>
+<script>
+  let D;
+  function gambar() {
+    const dasar = `http://${D.a[document.querySelector('#jar').value].ip}:${D.port}`;
+    document.querySelector('#br').innerHTML = [['Panel HP', '/hp'], ['Layar iPad', '/ipad'], ['Layar laptop', '/laptop']].map(([n, p]) => {
+      const url = p === '/laptop' ? `http://localhost:${D.port}${p}` : dasar + p;
+      const q = qrcode(0, 'M'); q.addData(url); q.make();
+      return `<a href="${url}" target="_blank"><b>${n}</b><code>${url}</code>${p === '/laptop' ? '' : q.createSvgTag({ scalable: true, margin: 0 })}</a>`;
+    }).join('');
+  }
+  fetch('/alamat').then((r) => r.json()).then((d) => {
+    D = d;
+    if (!d.a.length) { document.querySelector('#br').textContent = 'Laptop belum tersambung ke WiFi atau hotspot.'; return; }
+    document.querySelector('#jar').innerHTML = d.a.map((x, i) => `<option value="${i}">${x.nama} (${x.ip})</option>`).join('');
+    document.querySelector('#jar').onchange = gambar;
+    gambar();
+  });
+</script>
+</body>
+</html>

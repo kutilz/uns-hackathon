@@ -11,7 +11,7 @@ firmware/
   include/secrets.example.h  WiFi/broker awal (salin ke secrets.h kalau perlu, tidak ikut git)
   src/common/net.cpp      WiFi + MQTT tanpa blocking, jam NTP, konsol Serial
   src/sel/main.cpp        kontroler sel: pH, DS18B20, BMP280, motor aduk
-  src/timbang/main.cpp    stasiun timbang: HX711, 5 tombol, OLED, RTC, simpan di flash
+  src/timbang/main.cpp    stasiun timbang: HX711, menu di TFT ST7735S + 5 tombol navigasi, RTC, simpan di flash
   logger/digestra_logger.py  MQTT/Serial -> CSV format logbook
   pi/                     konfigurasi Mosquitto + service logger untuk Raspberry Pi
 ```
@@ -75,14 +75,26 @@ Pemanas akuarium 300 W **tidak** disambung ke ESP32. Termostat bawaannya bekerja
 | Load cell 60 kg | merah/hitam/putih/hijau | E+/E-/A-/A+ HX711 | kalau angka naik saat beban diangkat, tukar A+ dan A- |
 | HX711 | VCC / GND | 3V3 / GND | kalau papan punya VCC dan VDD terpisah: VCC 5 V, VDD 3V3 |
 | HX711 | DT / SCK | GPIO16 / GPIO17 | |
-| OLED 0,96" | VCC/GND/SDA/SCL | 3V3/GND/GPIO21/GPIO22 | alamat 0x3C |
+| TFT ST7735S 1,8" 128x160 | VCC / GND / LED | 5 V / GND / 3V3 | SPI; jumper J1 modul jangan disolder (VCC 5 V). LED = lampu latar |
+| TFT ST7735S | CS / RESET / A0 | GPIO5 / GPIO25 / GPIO4 | A0 kadang ditulis DC atau RS |
+| TFT ST7735S | SDA / SCK | GPIO23 / GPIO18 | SPI, **bukan** I2C walau namanya SDA/SCL. GPIO19 dibiarkan kosong (MISO) |
 | RTC DS3231 | VCC/GND/SDA/SCL | 3V3/GND/GPIO21/GPIO22 | pasang baterai CR2032 |
-| Tombol 1 Karbohidrat (nasi) | | GPIO32 dan GND | |
-| Tombol 2 Protein (lauk) | | GPIO33 dan GND | |
-| Tombol 3 Sayur | | GPIO26 dan GND | |
-| Tombol 4 Buah | | GPIO27 dan GND | |
-| Tombol 5 Non-pangan | | GPIO14 dan GND | |
-| Tombol TARE (opsional) | | GPIO13 dan GND | tare juga bisa lewat Serial |
+| Tombol MENU / KEMBALI | | GPIO32 dan GND | urutan di tutup box dari kiri |
+| Tombol NAIK (▲) | | GPIO33 dan GND | ditahan = jalan terus |
+| Tombol TURUN (▼) | | GPIO26 dan GND | ditahan = jalan terus |
+| Tombol OK | | GPIO27 dan GND | |
+| Tombol TARE | | GPIO14 dan GND | nol-kan; juga bisa lewat Serial `tare` |
+
+**Menu di layar** (16 Des; gambar: `pratinjau_menu.png`, hasil simulasi firmware di komputer, bukan foto):
+
+- **Layar utama:** berat besar di atas (merah = bermasalah, kuning = masih goyang, hijau = siap), di bawahnya
+  daftar 5 isi ember. Pilih dengan ▲▼, tekan **OK**. Berat dicatat begitu angka diam (maks 3 detik);
+  KEMBALI membatalkan. OK saat pesan "Tercatat" masih tampil hanya menutup pesan, jadi tidak tercatat dua kali.
+- **Tombol kiri punya dua fungsi**, dan pojok kiri atas layar selalu menunjukkan yang berlaku: **☰ MENU** di layar
+  utama (membuka menu), **◄ KEMBALI** di layar lain (mundur satu layar) atau saat menunggu angka diam (batal).
+- **Isi MENU:** Timbang, Ember kosong, Rekap (total hari ini), Status alat (WiFi, server data, jam, sensor, kalibrasi,
+  antrean). Tanpa tombol 60 detik, layar kembali ke layar utama.
+- Uji menu tanpa tombol: ketik `tekan naik`, `tekan turun`, `tekan ok`, `tekan kembali`, `tekan tare` di Serial.
 
 ## 4. Pengaturan pertama lewat Serial
 
@@ -108,7 +120,7 @@ Sebelum dikalibrasi, setiap baris log diberi catatan `pH belum dikalibrasi`.
 
 **Timbangan:** platform kosong -> `tare`. Taruh batu timbang 5 kg -> tunggu `status` stabil ->
 `cal 5000`. Uji dengan beban lain (mis. galon/timbangan dapur) dan catat galatnya (target <=2%).
-Berat ember kosong per kategori: taruh ember kosong, **tahan tombol kategorinya 3 detik**
+Berat ember kosong per kategori: taruh ember kosong, **MENU -> Ember kosong -> pilih kategorinya -> OK**
 (atau `ember 2 850`). Jam: otomatis dari internet kalau hotspot punya kuota; kalau tidak,
 `waktu 2026-12-11 08:30:00`. RTC menyimpan jam walau listrik mati.
 
@@ -147,7 +159,7 @@ Tanpa Pi/WiFi: colok ESP32 ke laptop dan pakai
 | `digestra/sel/A/live` | tiap 10 s | `ph, ph_mv, suhu_c, tekanan_hpa, pengaduk_on, ph_kal, catatan, rssi, up_s` (rata-rata 10 s) |
 | `digestra/sel/A/log` | tiap 5 menit | `boot, seq, age_s, ts, ph, suhu_c, tekanan_hpa, pemanas_on(null), pengaduk_on, catatan` (rata-rata 5 menit) |
 | `digestra/sel/A/status` | retained | `online` / `offline` (LWT) |
-| `digestra/timbang/rekaman` | tiap tombol | `seq, ts, age_s, kategori, netto_g, ember_g, bruto_g, kal` |
+| `digestra/timbang/rekaman` | tiap OK (tercatat) | `seq, ts, age_s, kategori, netto_g, ember_g, bruto_g, kal` |
 | `digestra/timbang/live` | tiap 2 s | `berat_g, stabil, kal, antre` |
 
 Kategori: `karbohidrat, protein, sayur, buah, non_pangan` (4 kategori Perban BGN + non-pangan).
@@ -167,6 +179,16 @@ ke `ai/` (evaluasi, laporan) dan `build_dataset.py`, dan membandingkan hasilnya 
 Ikut diuji: kiriman ulang terbuang, baris tanpa jam (`age_s`), pH `null`, timbangan belum dikalibrasi.
 Keluaran di `out/uji_e2e/` (di-ignore). Lulus berarti kabel datanya nyambung, bukan bukti alat bekerja.
 
+## 7b. Mode booth (`timbang_booth`, 17 Des)
+
+`pio run -e timbang_booth -t upload` mengganti isi ESP32 stasiun timbang dengan layar pameran: angka **simulasi**,
+mengikuti panel HP lewat `booth/server.js` di laptop, dan memutar skenario sendiri kalau laptop tidak ada. Gambar:
+`pratinjau_booth.png` (simulasi di komputer, bukan foto). Sensor tidak dibaca, kalibrasi dan rekaman alat asli tidak
+tersentuh. Kembali ke alat asli: `pio run -e timbang -t upload`. Panduan: `../booth/README.md`.
+
+Env ini satu-satunya yang menerima perintah dari jaringan (hanya untuk tampilan, tidak ada aktuator). Aturan bagian 8
+tetap berlaku untuk `sel_a/b/c` dan `timbang`.
+
 ## 8. Batas peran firmware (jangan diubah tanpa diskusi)
 
 - Firmware **tidak** mengendalikan pemanas; kolom `pemanas_on` selalu kosong.
@@ -184,10 +206,12 @@ uji coba dan data asli tidak bentrok di logger. Hapus CSV uji coba di folder log
 |---|---|
 | Tidak ada COM port | kabel data (bukan charge), driver CP210x |
 | `DS18B20 tidak terbaca` | resistor 4,7k data ke 3V3, kabel kuning di GPIO4 |
-| BMP280/OLED/RTC tidak ada di `diag` (I2C kosong) | SDA 21, SCL 22, 3V3, GND; kabel tertukar |
+| BMP280/RTC tidak ada di `diag` (I2C kosong) | SDA 21, SCL 22, 3V3, GND; kabel tertukar |
 | pH selalu ~0 mV | Po putus atau modul PH-4502C tidak dapat 5 V |
 | pH >3000 mV di pin | pembagi tegangan belum dipasang (bahaya untuk GPIO) |
-| Timbangan `HX711 ?` | DT/SCK tertukar, VCC |
+| Layar TFT putih/gelap | LED ke 3V3, VCC ke 5 V, CS/A0/RESET tidak tertukar. Ketik `layar uji` |
+| Warna TFT tertukar (merah jadi biru) atau tepi bergaris | `layar hijau` atau `layar merah` (varian modul), lalu `layar uji` |
+| Layar merah "Sensor berat tidak terbaca" | DT/SCK tertukar, VCC |
 | Berat negatif saat diberi beban | tukar kabel A+ dan A- load cell, lalu `tare` dan `cal` ulang |
 | WiFi tidak tersambung | hotspot 5 GHz (ESP32 hanya 2,4 GHz), SSID/password salah ketik |
 | MQTT gagal (state -2) | IP broker salah, Mosquitto belum dibuka ke jaringan (`pi/mosquitto-digestra.conf`) |

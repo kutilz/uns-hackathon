@@ -1,0 +1,15 @@
+@import url("fonts/font.css");
+:root {
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --ink: #14213A; --muted: #5B6779; --line: #DFE4EC; --bg: #EEF2F7; --surface: #fff; --surface-2: #F4F6FA;
+  --brand: #2358A4; --brand-ink: #173F78; --brand-soft: #E1EAF7;
+  --aman: #15803D; --waspada: #B45309; --asam: #C2341D; --pulih: #1D6FB8; --dingin: #1D6FB8; --tekanan: #B45309; --listrik: #475569;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+h1, h2, p { margin: 0; }
+svg { display: block; }
+[hidden] { display: none !important; }
